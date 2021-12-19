@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.modern.chpt03</groupId>
     <artifactId>chpt03</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>${revision}</version>
     <name>chpt03</name>
     <url>http://maven.apache.org</url>
     <dependencies>
@@ -25,6 +25,10 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.modernapi.model</groupId>
+            <artifactId>modernapi-model</artifactId>
         </dependency>
 
         <dependency>
