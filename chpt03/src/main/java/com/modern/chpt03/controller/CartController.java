@@ -25,7 +25,7 @@ public class CartController {
     @GetMapping
     ResponseEntity<CartDto> getCustomerCart(@PathVariable String customerId) {
         log.debug("Returning cart by customerId: {}", customerId);
-        return ResponseEntity.ok(CartDto.builder().customerId(customerId).build());
+        throw new RuntimeException("Method not implemented");
     }
 
     @DeleteMapping
