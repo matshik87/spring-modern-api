@@ -2,6 +2,11 @@ server:
   port: 8080
   servlet:
     contextPath: /api
+logging:
+  level:
+    com:
+      modern:
+        chpt03: DEBUG
 spring:
   application:
     name: test-app

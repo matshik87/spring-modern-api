@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.json.JsonParseException;
 import org.springframework.context.MessageSource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -12,21 +13,26 @@ import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.validation.Valid;
 import java.util.Locale;
 
 import static org.apache.commons.lang3.exception.ExceptionUtils.getStackTrace;
 
+@Valid
 @Slf4j
 @ControllerAdvice
-public class RestAPIErrorHandler extends ExceptionHandlerExceptionResolver {
+public class RestAPIErrorHandler extends ResponseEntityExceptionHandler {
     private final MessageSource messageSource;
+    private final HttpServletRequest httpServletRequest;
 
     @Autowired
-    public RestAPIErrorHandler(MessageSource messageSource) {
+    public RestAPIErrorHandler(MessageSource messageSource, HttpServletRequest httpServletRequest) {
         this.messageSource = messageSource;
+        this.httpServletRequest = httpServletRequest;
     }
 
     @ExceptionHandler({Exception.class})
@@ -38,40 +44,32 @@ public class RestAPIErrorHandler extends ExceptionHandlerExceptionResolver {
         return ResponseEntity.status(responseStatus).body(error);
     }
 
-    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
-    public ResponseEntity<AppError> handleHttpMediaTypeNotSupportedException(HttpServletRequest request,
-                                                                             HttpMediaTypeNotSupportedException ex,
-                                                                             Locale locale) {
-        logErrorMessage("Type not supported", request, ex, locale);
+    @Override
+    protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+        logErrorMessage("Type not supported", httpServletRequest, ex, request.getLocale());
         HttpStatus responseStatus = HttpStatus.UNSUPPORTED_MEDIA_TYPE;
-        AppError error = new AppError(ErrorCodes.HTTP_MEDIA_TYPE_NOT_SUPPORTED, responseStatus, request);
+        AppError error = new AppError(ErrorCodes.HTTP_MEDIA_TYPE_NOT_SUPPORTED, responseStatus, httpServletRequest);
         return ResponseEntity.status(responseStatus).body(error);
     }
 
-    @ExceptionHandler(HttpMessageNotWritableException.class)
-    public ResponseEntity<AppError> handleHttpMessageNotWritableException(HttpServletRequest request,
-                                                                          HttpMessageNotWritableException ex,
-                                                                          Locale locale) {
-        logErrorMessage("Http message not writable", request, ex, locale);
-        AppError error = new AppError(ErrorCodes.HTTP_MESSAGE_NOT_WRITABLE, HttpStatus.UNSUPPORTED_MEDIA_TYPE, request);
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotWritable(HttpMessageNotWritableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+        logErrorMessage("Http message not writable", httpServletRequest, ex, httpServletRequest.getLocale());
+        AppError error = new AppError(ErrorCodes.HTTP_MESSAGE_NOT_WRITABLE, HttpStatus.UNSUPPORTED_MEDIA_TYPE, httpServletRequest);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
 
-    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
-    public ResponseEntity<AppError> handleHttpMediaTypeNotAcceptableException(HttpServletRequest request,
-                                                                              HttpMediaTypeNotAcceptableException ex,
-                                                                              Locale locale) {
-        logErrorMessage("Http media type not acceptable", request, ex, locale);
-        AppError error = new AppError(ErrorCodes.HTTP_MEDIA_TYPE_NOT_ACCEPTABLE, HttpStatus.UNSUPPORTED_MEDIA_TYPE, request);
+    @Override
+    protected ResponseEntity<Object> handleHttpMediaTypeNotAcceptable(HttpMediaTypeNotAcceptableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+        logErrorMessage("Http media type not acceptable", httpServletRequest, ex, httpServletRequest.getLocale());
+        AppError error = new AppError(ErrorCodes.HTTP_MEDIA_TYPE_NOT_ACCEPTABLE, HttpStatus.UNSUPPORTED_MEDIA_TYPE, httpServletRequest);
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<AppError> handleHttpMessageNotReadableException(HttpServletRequest request,
-                                                                          HttpMessageNotReadableException ex,
-                                                                          Locale locale) {
-        logErrorMessage("Http message not readable", request, ex, locale);
-        AppError error = new AppError(ErrorCodes.HTTP_MESSAGE_NOT_READABLE, HttpStatus.NOT_ACCEPTABLE, request);
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+        logErrorMessage("Http message not readable", httpServletRequest, ex, httpServletRequest.getLocale());
+        AppError error = new AppError(ErrorCodes.HTTP_MESSAGE_NOT_READABLE, HttpStatus.NOT_ACCEPTABLE, httpServletRequest);
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
