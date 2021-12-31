@@ -85,6 +85,6 @@ public class RestAPIErrorHandler extends ResponseEntityExceptionHandler {
 
     private void logErrorMessage(String logLabel, HttpServletRequest request, Exception ex, Locale locale) {
         log.error("{}: - locale: {}, message: {}, stacktrace: {}", logLabel, locale, ex.getMessage(), getStackTrace(ex));
-        log.info("{} :: request method: {}", ex.getClass().getSimpleName(), request.getMethod());
+        log.info("{}: request method: {}, path: {}", ex.getClass().getSimpleName(), request.getMethod(), request.getRequestURI());
     }
 }
