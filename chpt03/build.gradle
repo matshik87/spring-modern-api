@@ -1,0 +1,30 @@
+apply plugin: 'org.springframework.boot'
+ext {
+    projectRootPackage = "com.modernapi.chpt03"
+    projectMainClassName = "${projectRootPackage}.Application"
+}
+
+group = projectRootPackage
+
+dependencies {
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-validation'
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-hateoas'
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-web'
+    implementation group: 'com.modernapi.model', name: 'modernapi-model'
+    testImplementation(group: 'org.springframework.boot', name: 'spring-boot-starter-test') {
+        exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+        exclude group: 'org.junit.jupiter', module: 'junit-jupiter'
+        exclude group: 'org.junit.jupiter', module: 'junit-jupiter-api'
+        exclude group: 'org.junit.jupiter', module: 'junit-jupiter-engine'
+    }
+    testRuntimeOnly(group: 'org.springframework.boot', name: 'spring-boot-starter-test') {
+        exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+        exclude group: 'org.junit.jupiter', module: 'junit-jupiter'
+        exclude group: 'org.junit.jupiter', module: 'junit-jupiter-api'
+        exclude group: 'org.junit.jupiter', module: 'junit-jupiter-engine'
+    }
+}
+
+springBoot {
+    mainClassName = projectMainClassName
+}

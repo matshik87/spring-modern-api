@@ -1,4 +1,4 @@
-package com.modern.chpt03;
+package com.modernapi.chpt03;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

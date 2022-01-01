@@ -1,4 +1,4 @@
-package com.modern.chpt03.controller;
+package com.modernapi.chpt03.controller;
 
 import com.modernapi.model.dto.CartDto;
 import com.modernapi.model.dto.ItemDto;
