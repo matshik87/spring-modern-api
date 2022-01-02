@@ -1,3 +1,4 @@
 rootProject.name = 'modern-api-project'
 include 'modernapi-model'
 include 'chpt03'
+include 'chpt04'

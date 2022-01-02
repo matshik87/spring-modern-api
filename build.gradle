@@ -68,3 +68,10 @@ project(':chpt03') {
     }
 }
 
+project(':chpt04') {
+    apply plugin: 'java-library'
+    dependencies {
+        api project(':modernapi-model')
+    }
+}
+

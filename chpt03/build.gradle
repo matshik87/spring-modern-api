@@ -1,6 +1,6 @@
 apply plugin: 'org.springframework.boot'
 ext {
-    projectRootPackage = "com.modernapi.chpt03"
+    projectRootPackage = "${project.rootProject.getGroup()}.chpt03"
     projectMainClassName = "${projectRootPackage}.Application"
 }
 
