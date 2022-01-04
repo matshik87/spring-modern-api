@@ -10,7 +10,12 @@ dependencies {
     implementation group: 'org.springframework.boot', name: 'spring-boot-starter-validation'
     implementation group: 'org.springframework.boot', name: 'spring-boot-starter-hateoas'
     implementation group: 'org.springframework.boot', name: 'spring-boot-starter-web'
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-data-jpa'
     implementation group: 'com.modernapi.model', name: 'modernapi-model'
+    runtimeOnly group: 'com.h2database', name: 'h2'
+    runtimeOnly group: 'org.hibernate', name: 'hibernate-c3p0'
+    implementation group: 'org.flywaydb', name: 'flyway-core'
+
     testImplementation(group: 'org.springframework.boot', name: 'spring-boot-starter-test') {
         exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
         exclude group: 'org.junit.jupiter', module: 'junit-jupiter'
@@ -23,6 +28,8 @@ dependencies {
         exclude group: 'org.junit.jupiter', module: 'junit-jupiter-api'
         exclude group: 'org.junit.jupiter', module: 'junit-jupiter-engine'
     }
+    testRuntimeOnly group: 'com.h2database', name: 'h2'
+    testRuntimeOnly group: 'org.hibernate', name: 'hibernate-c3p0'
 }
 
 springBoot {

@@ -13,3 +13,26 @@ spring:
   mvc:
     servlet:
       path: /v1
+  datasource:
+    url: jdbc:h2:mem:ecomm;DB_CLOSE_DELAY=-1;MODE=MySQL;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    driverClass: org.h2.Driver
+    name: ecomm
+    username: sa
+    password:
+  jpa:
+    showSql: true
+    formatSql: true
+    generateDll: false
+    hibernate:
+      ddlAuto: none
+    properties:
+      - hibernate.c3p0.min_size=10
+      - hibernate.c3p0.max_size=20
+      - hibernate.c3p0.acquire_increment=5
+      - hibernate.c3p0.timeout=1800
+  flyway:
+    url: jdbc:h2:mem:ecomm;DB_CLOSE_DELAY=-1;MODE=MySQL;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    schemas: ecomm
+    locations: classpath:ecomm\migrations
+    user: sa
+    password:
