@@ -32,8 +32,6 @@ class CartControllerTest {
         //given
         int expectedStatusCode = HttpStatus.INTERNAL_SERVER_ERROR.value();
         ErrorCodes expectedResponseError = ErrorCodes.GENERIC_ERROR;
-        CartDto cart = CartDto.builder().customerId(TEST_CUSTOMER_ID).build();
-        String expectedPayloadJson = objectMapper.writeValueAsString(cart);
         //when
         ResultActions result = mockMvc.perform(MockMvcRequestBuilders.get(CART_ROOT_URL, TEST_CUSTOMER_ID).accept(MediaType.APPLICATION_JSON))
                 .andDo(print());

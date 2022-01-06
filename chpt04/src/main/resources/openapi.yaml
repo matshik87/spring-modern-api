@@ -968,8 +968,8 @@ components:
       type: object
       properties:
         id:
-          type: integer
-          format: int64
+          type: string
+          format: uuid
         username:
           type: string
         firstName:
@@ -983,9 +983,8 @@ components:
         phone:
           type: string
         userStatus:
-          type: integer
+          type: string
           description: User Status
-          format: int32
       xml:
         name: User
     NewOrder:
