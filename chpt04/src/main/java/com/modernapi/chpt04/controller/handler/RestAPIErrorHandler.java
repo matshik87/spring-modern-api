@@ -44,6 +44,15 @@ public class RestAPIErrorHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(responseStatus).body(error);
     }
 
+    @ExceptionHandler({IllegalArgumentException.class})
+    ResponseEntity<AppError> handleIllegalArgumentException(Exception exception, HttpServletRequest request, Locale locale) {
+
+        logErrorMessage("General Error handling", request, exception, locale);
+        HttpStatus responseStatus = HttpStatus.BAD_REQUEST;
+        AppError error = new AppError(ErrorCodes.BAD_REQUEST, responseStatus, request);
+        return ResponseEntity.status(responseStatus).body(error);
+    }
+
     @Override
     protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
         logErrorMessage("Type not supported", httpServletRequest, ex, request.getLocale());

@@ -1,0 +1,49 @@
+package com.modernapi.chpt04.service;
+
+import com.modernapi.chpt04.entity.AddressEntity;
+import com.modernapi.chpt04.repository.AddressRepository;
+import com.modernapi.model.dto.AddressDto;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+import java.util.UUID;
+
+@Slf4j
+@Service
+public class AddressServiceImpl implements AddressService {
+    private final AddressRepository repository;
+
+    @Autowired
+    public AddressServiceImpl(AddressRepository repository) {
+        this.repository = repository;
+    }
+
+    @Override
+    public Optional<AddressEntity> createAddress(AddressDto addressDto) {
+        log.info("New Address: {}", addressDto);
+        Optional<AddressEntity> addressOptional = AddressEntity.dtoToEntity(addressDto);
+        log.debug("Saving new address.");
+        return Optional.of(repository.save(addressOptional
+                .orElseThrow(() -> new IllegalArgumentException("Address was not specified."))));
+    }
+
+    @Override
+    public void deleteAddressById(String id) {
+        log.info("Removing address identified by id: {}", id);
+        repository.deleteById(UUID.fromString(id));
+    }
+
+    @Override
+    public Optional<AddressEntity> getAddressesById(String id) {
+        log.info("Retrieving address by id: {}", id);
+        return repository.findById(UUID.fromString(id));
+    }
+
+    @Override
+    public Iterable<AddressEntity> getAllAddresses() {
+        log.info("Retrieving all addresses");
+        return repository.findAll();
+    }
+}
