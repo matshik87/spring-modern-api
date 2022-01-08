@@ -22,7 +22,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "ecomm.shipment")
+@Table(name = "shipment", schema = "ecomm")
 public class ShipmentEntity {
     @Id
     @GeneratedValue(generator = "uuid2")

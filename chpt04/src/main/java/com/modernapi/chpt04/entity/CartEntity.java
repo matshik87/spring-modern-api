@@ -27,7 +27,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "ecomm.cart")
+@Table(name = "cart", schema = "ecomm")
 public class CartEntity implements Serializable {
     @Id
     @GeneratedValue(generator = "uuid2")
@@ -39,7 +39,7 @@ public class CartEntity implements Serializable {
     @JoinColumn(name = "user_id")
     private UserDetailsEntity user;
     @ManyToMany(cascade = CascadeType.ALL)
-    @JoinTable(name = "ecomm.cart_item", joinColumns = {@JoinColumn(name = "cart_id")}, inverseJoinColumns = {@JoinColumn(name = "item_id")})
+    @JoinTable(schema = "ecomm", name = "cart_item", joinColumns = {@JoinColumn(name = "cart_id")}, inverseJoinColumns = {@JoinColumn(name = "item_id")})
     @Builder.Default
     private List<ItemEntity> items = new ArrayList<>();
 }

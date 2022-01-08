@@ -33,7 +33,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "ecomm.orders")
+@Table(name = "orders", schema = "ecomm")
 @Builder
 public class OrderEntity implements Serializable {
     @Id
@@ -65,7 +65,7 @@ public class OrderEntity implements Serializable {
     @JoinColumn(name = "shipment_id")
     private ShipmentEntity shipment;
     @ManyToMany(cascade = CascadeType.ALL)
-    @JoinTable(name = "ecomm.order_item", joinColumns = {@JoinColumn(name = "order_id")}, inverseJoinColumns = {@JoinColumn(name = "item_id")})
+    @JoinTable(schema = "ecomm", name = "order_item", joinColumns = {@JoinColumn(name = "order_id")}, inverseJoinColumns = {@JoinColumn(name = "item_id")})
     @Builder.Default
     private List<ItemEntity> items = new ArrayList<>();
     @OneToOne(mappedBy = "order")

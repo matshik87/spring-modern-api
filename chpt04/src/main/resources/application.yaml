@@ -33,6 +33,6 @@ spring:
   flyway:
     url: jdbc:h2:mem:ecomm;DB_CLOSE_DELAY=-1;MODE=MySQL;CASE_INSENSITIVE_IDENTIFIERS=TRUE
     schemas: ecomm
-    locations: classpath:ecomm\migrations
+    locations: classpath:ecomm/migrations
     user: sa
     password:

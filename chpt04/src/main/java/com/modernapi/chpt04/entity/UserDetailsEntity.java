@@ -30,7 +30,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "ecomm.user_detail")
+@Table(name = "user_detail", schema = "ecomm")
 public class UserDetailsEntity implements Serializable {
     @Id
     @GeneratedValue(generator = "uuid2")
@@ -60,7 +60,7 @@ public class UserDetailsEntity implements Serializable {
     @Column(name = "user_status")
     private String status;
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinTable(name = "ecomm.user_address", joinColumns = {@JoinColumn(name = "user_id")},
+    @JoinTable(schema = "ecomm", name = "user_address", joinColumns = {@JoinColumn(name = "user_id")},
             inverseJoinColumns = {@JoinColumn(name = "address_id")})
     @Builder.Default
     private List<AddressEntity> addresses = new ArrayList<>();

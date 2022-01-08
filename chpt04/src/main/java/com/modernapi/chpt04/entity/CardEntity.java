@@ -26,7 +26,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "ecomm.card")
+@Table(name = "card", schema = "ecomm")
 public class CardEntity implements Serializable {
     @Id
     @GeneratedValue(generator = "uuid2")

@@ -24,7 +24,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "ecomm.item")
+@Table(name = "item", schema = "ecomm")
 @Builder
 public class ItemEntity {
     @Id

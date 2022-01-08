@@ -20,7 +20,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "ecomm.tag")
+@Table(name = "tag", schema = "ecomm")
 @Builder
 public class TagEntity implements Serializable {
     @Id

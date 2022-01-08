@@ -27,7 +27,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(schema = "ecomm.product")
+@Table(name = "product", schema = "ecomm")
 @Builder
 public class ProductEntity implements Serializable {
     @Id
@@ -48,7 +48,7 @@ public class ProductEntity implements Serializable {
     @Column(name = "image_url")
     private String imageUrl;
     @OneToMany(cascade = CascadeType.ALL)
-    @JoinTable(name = "ecomm.product_tag", joinColumns = {@JoinColumn(name = "product_id")},
+    @JoinTable(schema = "ecomm", name = "product_tag", joinColumns = {@JoinColumn(name = "product_id")},
             inverseJoinColumns = {@JoinColumn(name = "tag_id")})
     @Builder.Default
     private List<TagEntity> tags = new ArrayList<>();
