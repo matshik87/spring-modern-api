@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -85,12 +86,26 @@ class AddressServiceImplTest {
     void deleteAddressById_validAddressIdIsPassed_AddressInstanceIsRemoved() {
         //given
         UUID addressId = UUID.randomUUID();
+        when(addressRepository.existsById(eq(addressId))).thenReturn(true);
 
         //when
         addressService.deleteAddressById(addressId.toString());
 
         //then
         verify(addressRepository).deleteById(eq(addressId));
+    }
+
+    @Test
+    void deleteAddressById_addressDoesNotExistForId_deleteIsNotInvoked() {
+        //given
+        UUID addressId = UUID.randomUUID();
+        when(addressRepository.existsById(addressId)).thenReturn(false);
+
+        //when
+        addressService.deleteAddressById(addressId.toString());
+
+        //then
+        verify(addressRepository, never()).deleteById(eq(addressId));
     }
 
     @Test

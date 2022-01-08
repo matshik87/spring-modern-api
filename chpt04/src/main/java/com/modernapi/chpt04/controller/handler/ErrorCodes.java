@@ -10,7 +10,8 @@ public enum ErrorCodes {
     HTTP_MEDIA_TYPE_NOT_ACCEPTABLE("PACKT-0004", "Requested 'Accept' header value is not supported. Please use application/json or application/xml as 'Accept' value."),
     JSON_PARSE_ERROR("PACKT-0005", "Make sure request payload should be a valid JSON object"),
     HTTP_MESSAGE_NOT_READABLE("PACKT-0006", "Make sure request payload should be a valid JSON or XML object according to 'Content-Type'."),
-    BAD_REQUEST("PACKT-0007", "Make sure request payload is correct.");
+    BAD_REQUEST("PACKT-0007", "Make sure request payload is correct."),
+    RESOURCE_NOT_CREATED("PACKT-0008", "Resource could not be created. Make sure request payload was correct and contact support.");
 
     private final String errorCode;
     private final String errorMessage;
