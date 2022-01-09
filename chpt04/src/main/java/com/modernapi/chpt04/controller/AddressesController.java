@@ -54,7 +54,7 @@ public class AddressesController {
     ResponseEntity<AddressDto> getAddressById(@PathVariable String id) {
         log.info("Retrieving address by id: {}", id);
         return addressService.getAddressesById(id).map(address -> ok(address.toDto()))
-                .orElseGet(() -> ResponseEntity.badRequest().build());
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("{id}")
