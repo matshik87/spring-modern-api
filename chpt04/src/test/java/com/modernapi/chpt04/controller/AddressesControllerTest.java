@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.modernapi.chpt04.controller.handler.ErrorCodes;
 import com.modernapi.chpt04.entity.AddressEntity;
 import com.modernapi.chpt04.service.AddressService;
-import com.modernapi.model.dto.AddAddressDto;
+import com.modernapi.model.dto.AddressDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -89,9 +89,9 @@ class AddressesControllerTest {
     void createAddress_addressWasPersisted_returnPopulatedInstance() throws Exception {
         //given
         String id = UUID.randomUUID().toString();
-        AddAddressDto addressDto = getDummyAddAddressDto();
+        AddressDto addressDto = getDummyAddAddressDto();
         when(service.createAddress(eq((addressDto)))).thenAnswer(answer -> {
-            AddAddressDto argument = answer.getArgument(0, AddAddressDto.class);
+            AddressDto argument = answer.getArgument(0, AddressDto.class);
             argument.setId(id);
             return AddressEntity.dtoToEntity(argument);
         });
@@ -110,7 +110,7 @@ class AddressesControllerTest {
     @Test
     void createAddress_addressWasNotPersisted_throwException() throws Exception {
         //given
-        AddAddressDto addressDto = getDummyAddAddressDto();
+        AddressDto addressDto = getDummyAddAddressDto();
         when(service.createAddress(eq((addressDto)))).thenReturn(Optional.empty());
         ErrorCodes expectedErrorCode = ErrorCodes.RESOURCE_NOT_CREATED;
 
@@ -191,8 +191,8 @@ class AddressesControllerTest {
         verify(service).deleteAddressById(eq(id));
     }
 
-    private AddAddressDto getDummyAddAddressDto() {
-        return AddAddressDto.addAddressReqBuilder()
+    private AddressDto getDummyAddAddressDto() {
+        return AddressDto.builder()
                 .city("city")
                 .country("country")
                 .number("number")

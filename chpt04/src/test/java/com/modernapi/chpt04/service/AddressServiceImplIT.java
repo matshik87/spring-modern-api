@@ -2,7 +2,6 @@ package com.modernapi.chpt04.service;
 
 import com.modernapi.chpt04.entity.AddressEntity;
 import com.modernapi.chpt04.repository.AddressRepository;
-import com.modernapi.model.dto.AddAddressDto;
 import com.modernapi.model.dto.AddressDto;
 import org.assertj.core.api.Condition;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,7 +38,7 @@ class AddressServiceImplIT {
     @Test
     void createAddress_properAddressPassed_isPersistedAndReturnedInOptional() {
         //given
-        AddAddressDto dummyAddress = AddAddressDto.addAddressReqBuilder().street("street").residency("residency").city("city")
+        AddressDto dummyAddress = AddressDto.builder().street("street").residency("residency").city("city")
                 .state("state").pinCode("pincode").number("1").country("country").build();
 
         //when
@@ -53,7 +52,7 @@ class AddressServiceImplIT {
     @Test
     void createAddress_nullReferencePassed_IllegalArgumentExceptionIsThrown() {
         //given
-        AddAddressDto dummyAddress = null;
+        AddressDto dummyAddress = null;
 
         //when
         //then
@@ -64,7 +63,7 @@ class AddressServiceImplIT {
     @Test
     void createAddress_invalidAddressIdIsPassed_IllegalArgumentExceptionIsThrown() {
         //given
-        AddAddressDto dummyAddress = null;
+        AddressDto dummyAddress = null;
 
         //when
         //then

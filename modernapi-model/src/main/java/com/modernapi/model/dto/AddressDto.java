@@ -3,6 +3,9 @@ package com.modernapi.model.dto;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.modernapi.model.dto.groups.CreationCheck;
+import com.modernapi.model.dto.validation.ValidUserId;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,8 +14,10 @@ import java.io.Serializable;
 
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties
+@Builder
 public class AddressDto implements Serializable {
     private String id;
     private String number;
@@ -23,16 +28,6 @@ public class AddressDto implements Serializable {
     private String country;
     @JsonProperty("pincode")
     private String pinCode;
-
-    @Builder
-    public AddressDto(String id, String number, String residency, String street, String state, String city, String country, String pinCode) {
-        this.id = id;
-        this.number = number;
-        this.residency = residency;
-        this.street = street;
-        this.state = state;
-        this.city = city;
-        this.country = country;
-        this.pinCode = pinCode;
-    }
+    @ValidUserId(groups = {CreationCheck.class})
+    private String userId;
 }

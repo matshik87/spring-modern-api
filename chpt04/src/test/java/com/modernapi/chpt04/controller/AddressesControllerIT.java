@@ -6,7 +6,6 @@ import com.modernapi.chpt04.Application;
 import com.modernapi.chpt04.controller.handler.ErrorCodes;
 import com.modernapi.chpt04.entity.AddressEntity;
 import com.modernapi.chpt04.repository.AddressRepository;
-import com.modernapi.model.dto.AddAddressDto;
 import com.modernapi.model.dto.AddressDto;
 import org.assertj.core.api.Condition;
 import org.assertj.core.api.ObjectAssert;
@@ -79,7 +78,7 @@ class AddressesControllerIT {
     @Test
     void createAddress_addressWasPersisted_returnPopulatedInstance() {
         //given
-        AddAddressDto addressDto = getDummyAddAddressDto();
+        AddressDto addressDto = getDummyAddAddressDto();
 
         //when
         ResponseEntity<AddressDto> result = controller.createAddress(addressDto);
@@ -92,9 +91,9 @@ class AddressesControllerIT {
     }
 
     @Test
-    void createAddress_requestCouldNotBeTransformedToEntity_returnsErrorResponse() throws Exception {
+    void createAddress_requestCouldNotBeTransformedToEntity_returnsErrorResponse() {
         //given
-        AddAddressDto addressDto = getDummyAddAddressDto();
+        AddressDto addressDto = getDummyAddAddressDto();
         addressDto.setId("soincorrect");
         HttpStatus expectedStatusCode = HttpStatus.BAD_REQUEST;
         ErrorCodes expectedErrorCode = ErrorCodes.BAD_REQUEST;
@@ -107,7 +106,7 @@ class AddressesControllerIT {
     }
 
     @Test
-    void getAddressById_addressExists_instanceIsReturned() throws Exception {
+    void getAddressById_addressExists_instanceIsReturned() {
         //given
         String addressId = obtainDummyAddressId().toString();
 
@@ -122,7 +121,7 @@ class AddressesControllerIT {
     }
 
     @Test
-    void getAddressById_addressDoesNotExist_404IsReturned() throws Exception {
+    void getAddressById_addressDoesNotExist_404IsReturned() {
         //given
         String addressId = UUID.randomUUID().toString();
 
@@ -136,7 +135,7 @@ class AddressesControllerIT {
 
 
     @Test
-    void deleteAddressById_addressDoesNotExist_return202() throws Exception {
+    void deleteAddressById_addressDoesNotExist_return202() {
         //given
         String addressId = UUID.randomUUID().toString();
 
@@ -149,7 +148,7 @@ class AddressesControllerIT {
     }
 
     @Test
-    void deleteAddressById_addressExists_return202() throws Exception {
+    void deleteAddressById_addressExists_return202() {
         //given
         String addressId = obtainDummyAddressId().toString();
 
@@ -161,8 +160,8 @@ class AddressesControllerIT {
                 "Delete should return 202"));
     }
 
-    private AddAddressDto getDummyAddAddressDto() {
-        return AddAddressDto.addAddressReqBuilder()
+    private AddressDto getDummyAddAddressDto() {
+        return AddressDto.builder()
                 .country("country")
                 .state("state")
                 .city("city")

@@ -1,5 +1,6 @@
 package com.modernapi.chpt04.entity;
 
+import com.modernapi.model.dto.CardDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -51,4 +52,12 @@ public class CardEntity implements Serializable {
     @Builder.Default
     @OneToMany(mappedBy = "card", orphanRemoval = true)
     private List<OrderEntity> orders = new ArrayList<>();
+
+    public static CardEntity toEntity(CardDto cardDto) {
+        return CardEntity.builder()
+                .number(cardDto.getCardNumber())
+                .expires(cardDto.getExpires())
+                .cvv(cardDto.getCcv())
+                .build();
+    }
 }

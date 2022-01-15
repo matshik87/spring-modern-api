@@ -2,7 +2,6 @@ package com.modernapi.chpt04.service;
 
 import com.modernapi.chpt04.entity.AddressEntity;
 import com.modernapi.chpt04.repository.AddressRepository;
-import com.modernapi.model.dto.AddAddressDto;
 import com.modernapi.model.dto.AddressDto;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +21,7 @@ public class AddressServiceImpl implements AddressService {
     }
 
     @Override
-    public Optional<AddressEntity> createAddress(AddAddressDto addAddressDto) {
+    public Optional<AddressEntity> createAddress(AddressDto addAddressDto) {
         log.info("New Address: {}", addAddressDto);
         Optional<AddressEntity> addressOptional = AddressEntity.dtoToEntity(addAddressDto);
         log.debug("Saving new address.");

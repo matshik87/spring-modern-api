@@ -3,11 +3,12 @@ package com.modernapi.chpt04.controller;
 import com.modernapi.chpt04.controller.handler.ResourceNotCreatedException;
 import com.modernapi.chpt04.entity.AddressEntity;
 import com.modernapi.chpt04.service.AddressService;
-import com.modernapi.model.dto.AddAddressDto;
 import com.modernapi.model.dto.AddressDto;
+import com.modernapi.model.dto.groups.CreationCheck;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -42,7 +43,7 @@ public class AddressesController {
     }
 
     @PostMapping
-    ResponseEntity<AddressDto> createAddress(@RequestBody AddAddressDto newAddress) {
+    ResponseEntity<AddressDto> createAddress(@RequestBody @Validated({CreationCheck.class}) AddressDto newAddress) {
         log.info("Creating new Address: {}", newAddress);
         Optional<AddressEntity> addressOption = addressService.createAddress(newAddress);
         AddressEntity addressEntity = addressOption.orElseThrow(() -> new ResourceNotCreatedException(newAddress));
