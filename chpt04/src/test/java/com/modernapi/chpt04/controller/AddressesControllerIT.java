@@ -3,6 +3,7 @@ package com.modernapi.chpt04.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.modernapi.chpt04.Application;
+import com.modernapi.chpt04.config.AbstractDBConfig;
 import com.modernapi.chpt04.controller.handler.ErrorCodes;
 import com.modernapi.chpt04.controller.handler.ResourceNotFoundException;
 import com.modernapi.chpt04.controller.handler.ResourceType;
@@ -20,8 +21,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.test.context.ContextConfiguration;
 
-import javax.transaction.Transactional;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -31,9 +32,10 @@ import static com.modernapi.chpt04.utils.AddressObjects.addAddressDto;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SpringBootTest(classes = {Application.class, AddressesController.class}, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Transactional
-class AddressesControllerIT {
+@SpringBootTest(classes = {Application.class, AddressesController.class},
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ContextConfiguration(initializers = {AbstractDBConfig.DBInitialization.class})
+class AddressesControllerIT extends AbstractDBConfig {
     private final static String ROOT_URL = "/addresses";
     private final static String BY_ID_URL = ROOT_URL + "/{id}";
     @Autowired
@@ -75,7 +77,7 @@ class AddressesControllerIT {
         //then
         assertListStatusCode(response, HttpStatus.OK, "GET Should return %s")
                 .extracting(ResponseEntity::getBody)
-                .isEqualTo(expectedPayload);
+                .satisfies(new Condition<>(expectedPayload::containsAll, "Returned items are different"));
     }
 
     @Test

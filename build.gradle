@@ -8,6 +8,8 @@ buildscript {
     ext {
         dependencyManagementPlugin = '1.0.10.RELEASE'
         springBootVersion = '2.3.5.RELEASE'
+        testContainersVersion = '1.16.3'
+        mySQLVersion = '8.0.28'
     }
 
     dependencies {
@@ -72,6 +74,10 @@ project(':chpt04') {
     apply plugin: 'java-library'
     dependencies {
         api project(':modernapi-model')
+        implementation group: "mysql", name: "mysql-connector-java", version: mySQLVersion
+        testImplementation group: "org.testcontainers", name: "testcontainers", version: testContainersVersion
+        testImplementation group: "org.testcontainers", name: "junit-jupiter", version: testContainersVersion
+        testImplementation group: "org.testcontainers", name: "mysql", version: testContainersVersion
     }
 }
 

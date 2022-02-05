@@ -2,6 +2,4 @@ group = "com.modernapi.model"
 
 dependencies {
     implementation group: 'org.hibernate.validator', name: 'hibernate-validator'
-    testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter'
-    testRuntimeOnly group: 'org.junit.jupiter', name: 'junit-jupiter-engine'
 }

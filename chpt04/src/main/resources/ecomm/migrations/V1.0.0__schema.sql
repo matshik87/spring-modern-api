@@ -1,23 +1,23 @@
 create schema if not exists ecomm;
 
 create TABLE IF NOT EXISTS ecomm.product (
-	id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	id VARCHAR(36),
 	name varchar(56) NOT NULL,
 	description varchar(200),
-	price numeric(16, 4) DEFAULT 0 NOT NULL,
-	count numeric(8, 0),
+	price DOUBLE(16, 4) DEFAULT 0 NOT NULL,
+	count MEDIUMINT,
 	image_url varchar(40),
 	PRIMARY KEY(id)
 );
 
 create TABLE IF NOT EXISTS ecomm.tag (
-	id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	id VARCHAR(36),
 	name varchar(20),
 	PRIMARY KEY(id)
 );
 
 create TABLE IF NOT EXISTS ecomm.product_tag (
-	product_id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	product_id VARCHAR(36),
 	tag_id VARCHAR(36) NOT NULL,
 	FOREIGN KEY (product_id)
 		REFERENCES product(id),
@@ -26,7 +26,7 @@ create TABLE IF NOT EXISTS ecomm.product_tag (
 );
 
 create TABLE IF NOT EXISTS ecomm.user_detail (
-	id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	id VARCHAR(36),
 	username varchar(16),
 	password varchar(40),
 	first_name varchar(16),
@@ -38,7 +38,7 @@ create TABLE IF NOT EXISTS ecomm.user_detail (
 );
 
 create TABLE IF NOT EXISTS ecomm.address (
-	id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	id VARCHAR(36),
 	number varchar(24),
 	residency varchar(32),
 	street varchar(32),
@@ -50,8 +50,9 @@ create TABLE IF NOT EXISTS ecomm.address (
 );
 
 create TABLE IF NOT EXISTS ecomm.user_address (
-	user_id VARCHAR(36) NOT NULL DEFAULT uuid(),
-	address_id VARCHAR(36) NOT NULL,
+	user_id VARCHAR(36),
+	address_id VARCHAR(36),
+	PRIMARY KEY (user_id, address_id),
 	FOREIGN KEY (user_id)
 		REFERENCES ecomm.user_detail(id),
 	FOREIGN KEY(address_id)
@@ -59,14 +60,14 @@ create TABLE IF NOT EXISTS ecomm.user_address (
 );
 
 create TABLE IF NOT EXISTS ecomm.payment (
-	id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	id VARCHAR(36),
 	authorized boolean,
 	message varchar(64),
 	PRIMARY KEY(id)
 );
 
 create TABLE IF NOT EXISTS ecomm.card (
-	id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	id VARCHAR(36),
 	number varchar(16),
 	user_id VARCHAR(36) NOT NULL UNIQUE,
 	last_name varchar(16),
@@ -78,23 +79,22 @@ create TABLE IF NOT EXISTS ecomm.card (
 );
 
 create TABLE IF NOT EXISTS ecomm.shipment (
-	id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	id VARCHAR(36),
 	est_delivery_date timestamp,
 	carrier varchar(24),
 	PRIMARY KEY(id)
 );
 
 create TABLE IF NOT EXISTS ecomm.orders (
-	id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	id VARCHAR(36),
 	customer_id VARCHAR(36) NOT NULL,
 	address_id VARCHAR(36) NOT NULL,
-	card_id uuid,
+	card_id VARCHAR(36),
 	order_date timestamp,
-	total numeric(16, 4) DEFAULT 0 NOT NULL,
-	payment_id uuid,
-	shipment_id uuid,
+	total DOUBLE(16, 4) DEFAULT 0 NOT NULL,
+	payment_id VARCHAR(36),
+	shipment_id VARCHAR(36),
 	status varchar(24),
-	PRIMARY KEY(id),
 	FOREIGN KEY(customer_id)
 		REFERENCES ecomm.user_detail(id),
 	FOREIGN KEY(address_id)
@@ -109,17 +109,17 @@ create TABLE IF NOT EXISTS ecomm.orders (
 );
 
 create TABLE IF NOT EXISTS ecomm.item (
-	id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	id VARCHAR(36),
 	product_id VARCHAR(36) NOT NULL,
-	quantity numeric(8, 0),
-	unit_price numeric(16, 4) NOT NULL,
+	quantity MEDIUMINT,
+	unit_price DOUBLE(16, 4) NOT NULL,
   FOREIGN KEY(product_id)
 		REFERENCES ecomm.product(id),
 	PRIMARY KEY(id)
 );
 
 create TABLE IF NOT EXISTS ecomm.order_item (
-  id VARCHAR(36) NOT NULL DEFAULT uuid(),
+  id VARCHAR(36),
 	order_id VARCHAR(36) NOT NULL,
 	item_id VARCHAR(36) NOT NULL,
 	FOREIGN KEY (order_id)
@@ -129,8 +129,8 @@ create TABLE IF NOT EXISTS ecomm.order_item (
 );
 
 create TABLE IF NOT EXISTS ecomm.authorization (
-    id VARCHAR(36) NOT NULL DEFAULT uuid(),
-	order_id VARCHAR(36) NOT NULL DEFAULT uuid(),
+    id VARCHAR(36),
+	order_id VARCHAR(36),
 	authorized boolean,
 	time timestamp,
 	message varchar(16),
@@ -141,16 +141,16 @@ create TABLE IF NOT EXISTS ecomm.authorization (
 );
 
 create TABLE IF NOT EXISTS ecomm.cart (
-    id VARCHAR(36) NOT NULL DEFAULT uuid(),
-	user_id VARCHAR(36) NOT NULL DEFAULT uuid(),
+    id VARCHAR(36),
+	user_id VARCHAR(36),
 	FOREIGN KEY (user_id)
 		REFERENCES ecomm.user_detail(id),
 	PRIMARY KEY(id)
 );
 
 create TABLE IF NOT EXISTS ecomm.cart_item (
-	cart_id VARCHAR(36) NOT NULL DEFAULT uuid(),
-	item_id VARCHAR(36) NOT NULL DEFAULT uuid(),
+	cart_id VARCHAR(36),
+	item_id VARCHAR(36),
 	FOREIGN KEY (cart_id)
 		REFERENCES ecomm.cart(id),
 	FOREIGN KEY(item_id)
