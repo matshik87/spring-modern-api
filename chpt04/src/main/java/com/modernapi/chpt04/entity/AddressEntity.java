@@ -37,25 +37,25 @@ public class AddressEntity implements Serializable {
     @Type(type = "uuid-char")
     @Column(name = "id")
     private UUID id;
-    @NotBlank
+    @NotBlank(message = "{address.number.not-blank}")
     @Column(name = "number")
     private String number;
-    @NotBlank
+    @NotBlank(message = "{address.residency.not-blank}")
     @Column(name = "residency")
     private String residency;
-    @NotBlank
+    @NotBlank(message = "{address.street.not-blank}")
     @Column(name = "street")
     private String street;
-    @NotBlank
+    @NotBlank(message = "{address.city.not-blank}")
     @Column(name = "city")
     private String city;
-    @NotBlank
+    @NotBlank(message = "{address.state.not-blank}")
     @Column(name = "state")
     private String state;
-    @NotBlank
+    @NotBlank(message = "{address.country.not-blank}")
     @Column(name = "country")
     private String country;
-    @NotBlank
+    @NotBlank(message = "{address.pin-code.not-blank}")
     @Column(name = "pincode")
     private String pinCode;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "address")

@@ -1,10 +1,13 @@
 package com.modernapi.chpt04.controller;
 
 import com.modernapi.chpt04.controller.handler.ResourceNotCreatedException;
+import com.modernapi.chpt04.controller.handler.ResourceNotFoundException;
+import com.modernapi.chpt04.controller.handler.ResourceType;
 import com.modernapi.chpt04.entity.AddressEntity;
 import com.modernapi.chpt04.service.AddressService;
 import com.modernapi.model.dto.AddressDto;
 import com.modernapi.model.dto.groups.CreationCheck;
+import com.modernapi.model.dto.validation.ValidUUID;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -52,14 +55,14 @@ public class AddressesController {
     }
 
     @GetMapping("{id}")
-    ResponseEntity<AddressDto> getAddressById(@PathVariable String id) {
+    ResponseEntity<AddressDto> getAddressById(@PathVariable @ValidUUID("Address") String id) {
         log.info("Retrieving address by id: {}", id);
         return addressService.getAddressesById(id).map(address -> ok(address.toDto()))
-                .orElseGet(() -> ResponseEntity.notFound().build());
+                .orElseThrow(() -> new ResourceNotFoundException(ResourceType.ADDRESS, id));
     }
 
     @DeleteMapping("{id}")
-    ResponseEntity<?> deleteAddressById(@PathVariable String id) {
+    ResponseEntity<?> deleteAddressById(@PathVariable @ValidUUID("Address") String id) {
         log.info("Removing address by id: {}", id);
         addressService.deleteAddressById(id);
         return ResponseEntity.accepted().build();

@@ -1,6 +1,6 @@
 package com.modernapi.model.dto.validation;
 
-import com.modernapi.model.dto.groups.CreationCheck;
+import com.modernapi.model.dto.validation.impl.UUIDValidation;
 
 import javax.validation.Constraint;
 import javax.validation.Payload;
@@ -13,9 +13,13 @@ import java.lang.annotation.Target;
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.FIELD, ElementType.PARAMETER})
-@Constraint(validatedBy = ValidateUserId.class)
-public @interface ValidUserId {
-    String message() default "User id must be provided on resource creation";
+@Constraint(validatedBy = UUIDValidation.class)
+public @interface ValidUUID {
+    String message() default "'{value}' identifier must be provided";
+
+    String invalidIdentifier() default "Identifier is not valid UUID resource for '{value}'";
+
+    String value() default "unknown";
 
     Class<?>[] groups() default {};
 

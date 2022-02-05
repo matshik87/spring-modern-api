@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.modernapi.model.dto.groups.CreationCheck;
-import com.modernapi.model.dto.validation.ValidUserId;
+import com.modernapi.model.dto.validation.ValidUUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,6 +28,6 @@ public class AddressDto implements Serializable {
     private String country;
     @JsonProperty("pincode")
     private String pinCode;
-    @ValidUserId(groups = {CreationCheck.class})
+    @ValidUUID(groups = {CreationCheck.class}, value = "user")
     private String userId;
 }

@@ -4,8 +4,11 @@ package com.modernapi.chpt04.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.modernapi.chpt04.Application;
 import com.modernapi.chpt04.controller.handler.ErrorCodes;
+import com.modernapi.chpt04.controller.handler.ResourceNotFoundException;
+import com.modernapi.chpt04.controller.handler.ResourceType;
 import com.modernapi.chpt04.entity.AddressEntity;
 import com.modernapi.chpt04.repository.AddressRepository;
+import com.modernapi.chpt04.utils.AddressObjects;
 import com.modernapi.model.dto.AddressDto;
 import org.assertj.core.api.Condition;
 import org.assertj.core.api.ObjectAssert;
@@ -19,12 +22,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import javax.transaction.Transactional;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
+import static com.modernapi.chpt04.utils.AddressObjects.addAddressDto;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -78,7 +81,7 @@ class AddressesControllerIT {
     @Test
     void createAddress_addressWasPersisted_returnPopulatedInstance() {
         //given
-        AddressDto addressDto = getDummyAddAddressDto();
+        AddressDto addressDto = addAddressDto();
 
         //when
         ResponseEntity<AddressDto> result = controller.createAddress(addressDto);
@@ -93,7 +96,7 @@ class AddressesControllerIT {
     @Test
     void createAddress_requestCouldNotBeTransformedToEntity_returnsErrorResponse() {
         //given
-        AddressDto addressDto = getDummyAddAddressDto();
+        AddressDto addressDto = addAddressDto();
         addressDto.setId("soincorrect");
         HttpStatus expectedStatusCode = HttpStatus.BAD_REQUEST;
         ErrorCodes expectedErrorCode = ErrorCodes.BAD_REQUEST;
@@ -124,13 +127,13 @@ class AddressesControllerIT {
     void getAddressById_addressDoesNotExist_404IsReturned() {
         //given
         String addressId = UUID.randomUUID().toString();
-
+        Exception expectedException = new ResourceNotFoundException(ResourceType.ADDRESS, addressId);
         //when
-        ResponseEntity<AddressDto> response = controller.getAddressById(addressId);
 
         //then
-        assertObjectStatusCode(response, HttpStatus.NOT_FOUND, "GET by Id Should return %s status code")
-                .extracting(ResponseEntity::getBody).isNull();
+        assertThatThrownBy(() -> controller.getAddressById(addressId))
+                .isInstanceOf(ResourceNotFoundException.class)
+                .hasMessage(expectedException.getMessage());
     }
 
 
@@ -160,47 +163,12 @@ class AddressesControllerIT {
                 "Delete should return 202"));
     }
 
-    private AddressDto getDummyAddAddressDto() {
-        return AddressDto.builder()
-                .country("country")
-                .state("state")
-                .city("city")
-                .street("street")
-                .number("number")
-                .pinCode("pincode")
-                .residency("residency")
-                .userId("some-user-id")
-                .build();
-    }
-
     UUID obtainDummyAddressId() {
-        return repository.save(AddressEntity.builder()
-                .city("city")
-                .country("country")
-                .number("1")
-                .street("street")
-                .pinCode("pincode")
-                .state("state")
-                .residency("residency")
-                .build()).getId();
+        return repository.save(AddressObjects.addressDto()).getId();
     }
 
     Iterable<AddressEntity> createDummyAddresses(int size) {
-        List<AddressEntity> addressEntities = new ArrayList<>(size);
-
-        for (int i = 0; i < size; i++) {
-            addressEntities.add(AddressEntity.builder()
-                    .city("city_" + i)
-                    .country("country_" + i)
-                    .number("1" + i)
-                    .street("street_" + i)
-                    .pinCode("pincode_" + i)
-                    .state("state_" + i)
-                    .residency("residency_" + i)
-                    .build());
-        }
-
-        return repository.saveAll(addressEntities);
+        return repository.saveAll(AddressObjects.addressDtos(size));
     }
 
     private ObjectAssert<ResponseEntity<List<AddressDto>>> assertListStatusCode(ResponseEntity<List<AddressDto>> response, HttpStatus statusCode, String message) {

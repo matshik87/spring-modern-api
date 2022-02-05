@@ -1,11 +1,16 @@
 package com.modernapi.chpt04.controller.handler;
 
 import com.modernapi.model.dto.AddressDto;
+import com.modernapi.model.dto.UserDto;
 
 public class ResourceNotCreatedException extends RuntimeException {
 
     public ResourceNotCreatedException(AddressDto newAddress) {
         super(createErrorMessage("Address", newAddress));
+    }
+
+    public ResourceNotCreatedException(UserDto userDto) {
+        super(createErrorMessage("User", userDto));
     }
 
 

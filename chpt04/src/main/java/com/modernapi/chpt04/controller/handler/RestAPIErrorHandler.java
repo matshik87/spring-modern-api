@@ -44,6 +44,15 @@ public class RestAPIErrorHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(responseStatus).body(error);
     }
 
+    @ExceptionHandler({ResourceNotFoundException.class})
+    ResponseEntity<AppError> handleResourceNotFoundException(ResourceNotFoundException exception, HttpServletRequest request, Locale locale) {
+
+        logErrorMessage("Resource not found Error handling", request, exception, locale);
+        HttpStatus responseStatus = HttpStatus.NOT_FOUND;
+        AppError error = new AppError(ErrorCodes.RESOURCE_NOT_FOUND, responseStatus, request);
+        return ResponseEntity.status(responseStatus).body(error);
+    }
+
     @ExceptionHandler({ResourceNotCreatedException.class})
     ResponseEntity<AppError> handleResourceNotCreatedException(ResourceNotCreatedException exception, HttpServletRequest request, Locale locale) {
 

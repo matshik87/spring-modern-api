@@ -17,13 +17,14 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
+import static com.modernapi.chpt04.utils.AddressObjects.addressDtos;
+import static com.modernapi.chpt04.utils.AddressObjects.addAddressDto;
+import static com.modernapi.chpt04.utils.AddressObjects.addressDto;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.reset;
@@ -71,7 +72,7 @@ class AddressesControllerTest {
     @ValueSource(ints = {5, 10, 15})
     void getAllAddresses_addressAreAvailable_returnACompleteList(int size) throws Exception {
         //given
-        Iterable<AddressEntity> dummyAddresses = createDummyAddresses(size);
+        Iterable<AddressEntity> dummyAddresses = addressDtos(size);
         when(service.getAllAddresses()).thenReturn(dummyAddresses);
         String expectedPayload = objectMapper.writeValueAsString(StreamSupport.stream(dummyAddresses.spliterator(), false)
                 .map(AddressEntity::toDto).collect(Collectors.toList()));
@@ -89,7 +90,7 @@ class AddressesControllerTest {
     void createAddress_addressWasPersisted_returnPopulatedInstance() throws Exception {
         //given
         String id = UUID.randomUUID().toString();
-        AddressDto addressDto = getDummyAddAddressDto();
+        AddressDto addressDto = addAddressDto();
         when(service.createAddress(eq((addressDto)))).thenAnswer(answer -> {
             AddressDto argument = answer.getArgument(0, AddressDto.class);
             argument.setId(id);
@@ -110,7 +111,7 @@ class AddressesControllerTest {
     @Test
     void createAddress_addressWasNotPersisted_throwException() throws Exception {
         //given
-        AddressDto addressDto = getDummyAddAddressDto();
+        AddressDto addressDto = addAddressDto();
         when(service.createAddress(eq((addressDto)))).thenReturn(Optional.empty());
         ErrorCodes expectedErrorCode = ErrorCodes.RESOURCE_NOT_CREATED;
 
@@ -129,9 +130,32 @@ class AddressesControllerTest {
     }
 
     @Test
+    void createAddress_whenUserIdIsMissingFromRequest_exceptionIsThrown() throws Exception {
+        //given
+        String id = UUID.randomUUID().toString();
+        AddressDto addressDto = addAddressDto();
+
+        when(service.createAddress(eq((addressDto)))).thenAnswer(answer -> {
+            AddressDto argument = answer.getArgument(0, AddressDto.class);
+            argument.setId(id);
+            return AddressEntity.dtoToEntity(argument);
+        });
+
+        //when
+        ResultActions result = mockMvc.perform(post(ROOT_URL).content(objectMapper.writeValueAsString(addressDto)).contentType(MediaType.APPLICATION_JSON)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andDo(print());
+
+        //then
+        result.andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.id").value(id));
+    }
+
+    @Test
     void getAddressById_addressExists_instanceIsReturned() throws Exception {
         //given
-        AddressEntity addressEntity = getDummyAddressDto();
+        AddressEntity addressEntity = addressDto();
         String id = addressEntity.getId().toString();
         when(service.getAddressesById(eq(id))).thenReturn(Optional.of(addressEntity));
 
@@ -189,47 +213,6 @@ class AddressesControllerTest {
         //then
         result.andExpect(status().isAccepted());
         verify(service).deleteAddressById(eq(id));
-    }
-
-    private AddressDto getDummyAddAddressDto() {
-        return AddressDto.builder()
-                .city("city")
-                .country("country")
-                .number("number")
-                .pinCode("pincode")
-                .residency("residency")
-                .userId("some-user-id")
-                .build();
-    }
-
-    private AddressEntity getDummyAddressDto() {
-        return AddressEntity.builder()
-                .id(UUID.randomUUID())
-                .city("city")
-                .country("country")
-                .number("number")
-                .pinCode("pincode")
-                .residency("residency")
-                .build();
-    }
-
-    Iterable<AddressEntity> createDummyAddresses(int size) {
-        List<AddressEntity> addressEntities = new ArrayList<>(size);
-
-        for (int i = 0; i < size; i++) {
-            addressEntities.add(AddressEntity.builder()
-                    .id(UUID.randomUUID())
-                    .city("city_" + i)
-                    .country("country_" + i)
-                    .number("1" + i)
-                    .street("street_" + i)
-                    .pinCode("pincode_" + i)
-                    .state("state_" + i)
-                    .residency("residency_" + i)
-                    .build());
-        }
-
-        return addressEntities;
     }
 
 }

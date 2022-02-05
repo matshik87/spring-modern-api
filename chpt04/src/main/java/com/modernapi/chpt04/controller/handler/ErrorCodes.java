@@ -11,7 +11,8 @@ public enum ErrorCodes {
     JSON_PARSE_ERROR("PACKT-0005", "Make sure request payload should be a valid JSON object"),
     HTTP_MESSAGE_NOT_READABLE("PACKT-0006", "Make sure request payload should be a valid JSON or XML object according to 'Content-Type'."),
     BAD_REQUEST("PACKT-0007", "Make sure request payload is correct."),
-    RESOURCE_NOT_CREATED("PACKT-0008", "Resource could not be created. Make sure request payload was correct and contact support.");
+    RESOURCE_NOT_CREATED("PACKT-0008", "Resource could not be created. Make sure request payload was correct and contact support."),
+    RESOURCE_NOT_FOUND("PACKT-0009", "Resource could not be found. Please check whether passed identifier was correct.");
 
     private final String errorCode;
     private final String errorMessage;
