@@ -9,16 +9,22 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.http.converter.HttpMessageNotWritableException;
+import org.springframework.validation.BindException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.validation.ConstraintViolation;
+import javax.validation.ConstraintViolationException;
 import javax.validation.Valid;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 import static org.apache.commons.lang3.exception.ExceptionUtils.getStackTrace;
 
@@ -41,6 +47,17 @@ public class RestAPIErrorHandler extends ResponseEntityExceptionHandler {
         logErrorMessage("General Error handling", request, exception, locale);
         HttpStatus responseStatus = HttpStatus.INTERNAL_SERVER_ERROR;
         AppError error = new AppError(ErrorCodes.GENERIC_ERROR, responseStatus, request);
+        return ResponseEntity.status(responseStatus).body(error);
+    }
+
+    @ExceptionHandler({ConstraintViolationException.class})
+    ResponseEntity<AppError> handleGeneralException(ConstraintViolationException exception, HttpServletRequest request, Locale locale) {
+
+        HttpStatus responseStatus = HttpStatus.BAD_REQUEST;
+        logErrorMessage("Constraint violation", request, exception, locale);
+        String violationMessage = exception.getConstraintViolations().stream().map(ConstraintViolation::getMessage)
+                .collect(Collectors.joining(", ", "[", "]"));
+        AppError error = new AppError(ErrorCodes.BAD_REQUEST, responseStatus, request, violationMessage);
         return ResponseEntity.status(responseStatus).body(error);
     }
 
@@ -113,5 +130,26 @@ public class RestAPIErrorHandler extends ResponseEntityExceptionHandler {
     private void logErrorMessage(String logLabel, HttpServletRequest request, Exception ex, Locale locale) {
         log.error("{}: - locale: {}, message: {}, stacktrace: {}", logLabel, locale, ex.getMessage(), getStackTrace(ex));
         log.info("{}: request method: {}, path: {}", ex.getClass().getSimpleName(), request.getMethod(), request.getRequestURI());
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+        logErrorMessage("Method Argument not valid", httpServletRequest, ex, request.getLocale());
+        String violationMessages = ex.getBindingResult().getFieldErrors().stream().map(FieldError::getDefaultMessage)
+                .collect(Collectors.joining(", ", "[", "]"));
+        AppError error = new AppError(ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST, httpServletRequest, violationMessages);
+        log.info("handleMethodArgumentNotValid :: request.getMethod(): " + httpServletRequest.getMethod());
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleBindException(BindException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+        logErrorMessage("Binding exception", httpServletRequest, ex, request.getLocale());
+        HttpStatus badRequest = HttpStatus.BAD_REQUEST;
+        String violationMessages = ex.getBindingResult().getFieldErrors().stream().map(FieldError::getDefaultMessage)
+                .collect(Collectors.joining(", ", "[", "]"));
+        AppError error = new AppError(ErrorCodes.BAD_REQUEST, badRequest, httpServletRequest, violationMessages);
+        log.info("handleBindException :: request.getMethod(): " + httpServletRequest.getMethod());
+        return new ResponseEntity<>(error, badRequest);
     }
 }

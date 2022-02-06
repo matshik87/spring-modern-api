@@ -30,6 +30,7 @@ import static org.springframework.http.ResponseEntity.ok;
 @Slf4j
 @RestController
 @RequestMapping("addresses")
+@Validated
 public class AddressesController {
     private final AddressService addressService;
 

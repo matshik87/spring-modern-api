@@ -24,8 +24,11 @@ public class AppError {
         this.message = status.getErrorMessage();
     }
 
-    public AppError(ErrorCodes status, int httpStatus) {
-        this(status, HttpStatus.valueOf(httpStatus));
+    public AppError(ErrorCodes status, HttpStatus httpStatus, HttpServletRequest request, String customMessage) {
+        this(status, httpStatus);
+        this.message = String.format("%s Details: %s", this.message, customMessage);
+        this.url = request.getRequestURL().toString();
+        this.reqMethod = request.getMethod();
     }
 
     public AppError(ErrorCodes status, HttpStatus httpStatus, HttpServletRequest request) {
