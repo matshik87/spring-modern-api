@@ -70,7 +70,6 @@ create TABLE IF NOT EXISTS ecomm.card (
 	id VARCHAR(36),
 	number varchar(16),
 	user_id VARCHAR(36) NOT NULL UNIQUE,
-	last_name varchar(16),
 	expires varchar(5),
 	cvv varchar(4),
 	FOREIGN KEY(user_id)

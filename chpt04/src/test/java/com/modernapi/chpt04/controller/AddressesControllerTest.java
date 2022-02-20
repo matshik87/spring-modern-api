@@ -22,9 +22,9 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-import static com.modernapi.chpt04.utils.AddressObjects.addressDtos;
 import static com.modernapi.chpt04.utils.AddressObjects.addAddressDto;
 import static com.modernapi.chpt04.utils.AddressObjects.addressDto;
+import static com.modernapi.chpt04.utils.AddressObjects.addressEntities;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.reset;
@@ -72,7 +72,7 @@ class AddressesControllerTest {
     @ValueSource(ints = {5, 10, 15})
     void getAllAddresses_addressAreAvailable_returnACompleteList(int size) throws Exception {
         //given
-        Iterable<AddressEntity> dummyAddresses = addressDtos(size);
+        Iterable<AddressEntity> dummyAddresses = addressEntities(size);
         when(service.getAllAddresses()).thenReturn(dummyAddresses);
         String expectedPayload = objectMapper.writeValueAsString(StreamSupport.stream(dummyAddresses.spliterator(), false)
                 .map(AddressEntity::toDto).collect(Collectors.toList()));

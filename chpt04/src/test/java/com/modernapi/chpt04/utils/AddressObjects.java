@@ -48,7 +48,7 @@ public final class AddressObjects {
                 .build();
     }
 
-    public static Iterable<AddressEntity> addressDtos(int size) {
+    public static Iterable<AddressEntity> addressEntities(int size) {
         List<AddressEntity> addressEntities = new ArrayList<>(size);
 
         for (int i = 0; i < size; i++) {

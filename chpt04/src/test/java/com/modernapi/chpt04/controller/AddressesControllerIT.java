@@ -170,7 +170,7 @@ class AddressesControllerIT extends AbstractDBConfig {
     }
 
     Iterable<AddressEntity> createDummyAddresses(int size) {
-        return repository.saveAll(AddressObjects.addressDtos(size));
+        return repository.saveAll(AddressObjects.addressEntities(size));
     }
 
     private ObjectAssert<ResponseEntity<List<AddressDto>>> assertListStatusCode(ResponseEntity<List<AddressDto>> response, HttpStatus statusCode, String message) {
