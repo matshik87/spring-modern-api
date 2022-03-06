@@ -31,7 +31,7 @@ create TABLE IF NOT EXISTS ecomm.user_detail (
 	password varchar(40),
 	first_name varchar(16),
 	last_name varchar(16),
-	email varchar(24),
+	email varchar(50),
 	phone varchar(24),
 	user_status varchar(16),
 	PRIMARY KEY(id)
