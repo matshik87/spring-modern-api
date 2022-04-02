@@ -22,21 +22,14 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-import static com.modernapi.chpt04.utils.AddressObjects.addAddressDto;
-import static com.modernapi.chpt04.utils.AddressObjects.addressDto;
-import static com.modernapi.chpt04.utils.AddressObjects.addressEntities;
+import static com.modernapi.chpt04.utils.AddressObjects.*;
+import static com.modernapi.chpt04.utils.TestConstants.*;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.reset;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(controllers = {AddressesController.class})
 class AddressesControllerTest {
@@ -105,7 +98,7 @@ class AddressesControllerTest {
         //then
         result.andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.id").value(id));
+                .andExpect(jsonPath(ID_PATH).value(id));
     }
 
     @Test
@@ -123,10 +116,10 @@ class AddressesControllerTest {
         //then
         result.andExpect(status().isInternalServerError())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.errorCode").value(expectedErrorCode.getErrorCode()))
-                .andExpect(jsonPath("$.message").value(expectedErrorCode.getErrorMessage()))
-                .andExpect(jsonPath("$.url").value("http://localhost/addresses"))
-                .andExpect(jsonPath("$.reqMethod").value("POST"));
+                .andExpect(jsonPath(ERROR_CODE_PATH).value(expectedErrorCode.getErrorCode()))
+                .andExpect(jsonPath(ERROR_MESSAGE_PATH).value(expectedErrorCode.getErrorMessage()))
+                .andExpect(jsonPath(ERROR_URL_PATH).value("http://localhost/addresses"))
+                .andExpect(jsonPath(ERROR_REQUEST_METHOD_PATH).value("POST"));
     }
 
     @Test
@@ -149,7 +142,7 @@ class AddressesControllerTest {
         //then
         result.andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.id").value(id));
+                .andExpect(jsonPath(ID_PATH).value(id));
     }
 
     @Test
