@@ -1,6 +1,8 @@
 package com.modernapi.chpt04.controller;
 
 import com.modernapi.chpt04.controller.handler.ResourceNotCreatedException;
+import com.modernapi.chpt04.controller.handler.ResourceNotFoundException;
+import com.modernapi.chpt04.controller.handler.ResourceType;
 import com.modernapi.chpt04.entity.AddressEntity;
 import com.modernapi.chpt04.entity.CardEntity;
 import com.modernapi.chpt04.entity.UserDetailsEntity;
@@ -12,21 +14,14 @@ import com.modernapi.model.dto.validation.ValidUUID;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
-import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @Slf4j
-@Valid
+@Validated
 @RestController
 @RequestMapping("customers")
 public class CustomersController {
@@ -56,7 +51,7 @@ public class CustomersController {
     ResponseEntity<UserDto> getUserById(@PathVariable("id") @ValidUUID("User") String id) {
         log.info("Retrieving user by id: {}", id);
         return userService.getById(id).map(UserDetailsEntity::toDto)
-                .map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.badRequest().build());
+                .map(ResponseEntity::ok).orElseThrow(() -> new ResourceNotFoundException(ResourceType.USER, id));
     }
 
     @DeleteMapping("{id}")
@@ -69,16 +64,17 @@ public class CustomersController {
     @GetMapping("{id}/cards")
     ResponseEntity<CardDto> getCardByUserId(@PathVariable("id") @ValidUUID("User") String id) {
         log.info("Retrieving cards for user identified by: {}", id);
-        return ResponseEntity.ok(userService.getCardById(id).map(CardEntity::toDto).get());
+        return ResponseEntity.ok(userService.getCardById(id).map(CardEntity::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException(ResourceType.USER, id)));
     }
 
     @GetMapping("{id}/addresses")
     ResponseEntity<Iterable<AddressDto>> getAddressesByUserId(@PathVariable("id") @ValidUUID("User") String id) {
         log.info("Retrieving addresses for user identified by: {}", id);
         return ResponseEntity.ok(userService.getAddressesById(id)
-                .map(cards -> StreamSupport.stream(cards.spliterator(), false)
+                .map(address -> StreamSupport.stream(address.spliterator(), false)
                         .map(AddressEntity::toDto)
                         .collect(Collectors.toList()))
-                .orElseGet(List::of));
+                .orElseThrow(() -> new ResourceNotFoundException(ResourceType.USER, id)));
     }
 }

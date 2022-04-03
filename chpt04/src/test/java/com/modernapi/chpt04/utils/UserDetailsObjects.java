@@ -4,6 +4,7 @@ import com.modernapi.chpt04.entity.CardEntity;
 import com.modernapi.chpt04.entity.UserDetailsEntity;
 import com.modernapi.model.dto.UserDto;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -53,6 +54,7 @@ public class UserDetailsObjects {
 
     public static UserDetailsEntity getJoeDoeEntity() {
         return UserDetailsEntity.builder()
+                .id(UUID.randomUUID())
                 .firstName(JOE_NAME)
                 .lastName(JOE_LAST_NAME)
                 .email(JOE_EMAIL)
@@ -108,5 +110,22 @@ public class UserDetailsObjects {
                 .phone(PHONE_VALUE)
                 .userStatus(STATUS_VALUE)
                 .build();
+    }
+
+    public static List<UserDetailsEntity> getUserDetailsEntityList(int size) {
+        List<UserDetailsEntity> resultList = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) {
+            UUID userId = UUID.randomUUID();
+            UserDetailsEntity dummyUserEntity = getDummyUserEntity("user_" + i, "password_" + i,
+                    "12345_" + i, "fist_" + i, "last_" + i,
+                    CardObjects.getCardEntity(userId.toString()));
+            dummyUserEntity.setId(userId);
+            resultList.add(dummyUserEntity);
+        }
+        return resultList;
+    }
+
+    public static UserDto getJoeDoeDto() {
+        return getJoeDoeEntity().toDto();
     }
 }
