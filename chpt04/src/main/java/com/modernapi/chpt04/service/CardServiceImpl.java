@@ -47,7 +47,7 @@ public class CardServiceImpl implements CardService {
 
     @Override
     public void deleteById(String id) {
-        UUID cardId = UUID.fromString(id);
+        UUID cardId = convertToUUID(id);
         if (repository.existsById(cardId)) {
             log.info("Card identified by {} was found. Deletion on the way.", id);
             repository.deleteById(cardId);

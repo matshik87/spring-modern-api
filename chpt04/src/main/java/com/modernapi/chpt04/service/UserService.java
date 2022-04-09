@@ -7,7 +7,7 @@ import com.modernapi.model.dto.UserDto;
 
 import java.util.Optional;
 
-public interface UserService {
+public interface UserService extends BaseService {
     void deleteById(String id);
 
     Optional<Iterable<AddressEntity>> getAddressesById(String id);

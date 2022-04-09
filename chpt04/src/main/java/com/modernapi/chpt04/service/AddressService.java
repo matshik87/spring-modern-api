@@ -5,7 +5,7 @@ import com.modernapi.model.dto.AddressDto;
 
 import java.util.Optional;
 
-public interface AddressService {
+public interface AddressService extends BaseService {
     Optional<AddressEntity> createAddress(AddressDto addressDto);
 
     void deleteAddressById(String id);

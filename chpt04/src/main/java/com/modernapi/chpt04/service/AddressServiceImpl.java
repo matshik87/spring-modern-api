@@ -31,7 +31,7 @@ public class AddressServiceImpl implements AddressService {
 
     @Override
     public void deleteAddressById(String id) {
-        UUID uuid = UUID.fromString(id);
+        UUID uuid = convertToUUID(id);
         if (repository.existsById(uuid)) {
             log.info("Removing address identified by id: {}.", id);
             repository.deleteById(uuid);

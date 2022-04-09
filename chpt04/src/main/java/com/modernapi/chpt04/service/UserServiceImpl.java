@@ -26,7 +26,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteById(String id) {
-        UUID userId = getUserIdFromString(id);
+        UUID userId = convertToUUID(id);
         log.info("Removing user by id: {}", id);
         if (repository.existsById(userId)) {
             log.info("Removing user identified by {}.", id);
@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Optional<Iterable<AddressEntity>> getAddressesById(String id) {
-        UUID userId = getUserIdFromString(id);
+        UUID userId = convertToUUID(id);
         log.info("Returning addresses for user {}.", id);
         return Optional.ofNullable(getUserEntityById(id, userId).getAddresses());
     }
@@ -51,7 +51,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Optional<CardEntity> getCardById(String id) {
-        UUID userId = getUserIdFromString(id);
+        UUID userId = convertToUUID(id);
         log.info("Returning cards for user {}.", id);
         return Optional.ofNullable(getUserEntityById(id, userId).getCard());
     }
@@ -59,7 +59,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public Optional<UserDetailsEntity> getById(String id) {
         log.info("Retrieving user by id: {}.", id);
-        return repository.findById(getUserIdFromString(id));
+        return repository.findById(convertToUUID(id));
     }
 
     @Override
@@ -71,9 +71,5 @@ public class UserServiceImpl implements UserService {
     private UserDetailsEntity getUserEntityById(String id, UUID userId) {
         return repository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException(ResourceType.USER, id));
-    }
-
-    private UUID getUserIdFromString(String id) {
-        return UUID.fromString(id);
     }
 }
