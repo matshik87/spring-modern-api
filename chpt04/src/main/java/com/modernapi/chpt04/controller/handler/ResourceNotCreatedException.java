@@ -2,6 +2,7 @@ package com.modernapi.chpt04.controller.handler;
 
 import com.modernapi.model.dto.AddressDto;
 import com.modernapi.model.dto.CardDto;
+import com.modernapi.model.dto.ShipmentDto;
 import com.modernapi.model.dto.UserDto;
 
 public class ResourceNotCreatedException extends RuntimeException {
@@ -16,6 +17,10 @@ public class ResourceNotCreatedException extends RuntimeException {
 
     public ResourceNotCreatedException(CardDto cardDto) {
         super(createErrorMessage("Card", cardDto));
+    }
+
+    public ResourceNotCreatedException(ShipmentDto shipmentDto) {
+        super(createErrorMessage("Shipment", shipmentDto));
     }
 
 

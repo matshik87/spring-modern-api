@@ -1,5 +1,6 @@
 package com.modernapi.chpt04.entity;
 
+import com.modernapi.model.dto.ShipmentDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -7,15 +8,13 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Type;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.Table;
-import javax.validation.constraints.Max;
+import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
 import java.sql.Timestamp;
 import java.util.UUID;
+
+import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Data
 @NoArgsConstructor
@@ -32,8 +31,24 @@ public class ShipmentEntity {
     private UUID id;
     @Column(name = "est_delivery_date")
     private Timestamp estimatedDeliveryDate;
-    @Max(message = "Carrier name can be max. {value} characters long.", value = 24)
+    @Size(message = "Carrier name must consist of {min}-{max} characters", min = 3, max = 24)
     @NotBlank(message = "Carrier is required.")
     @Column(name = "carrier")
     private String carrier;
+
+    public static ShipmentEntity toEntity(ShipmentDto dto) {
+        return ShipmentEntity.builder()
+                .id(isBlank(dto.getOrderId()) ? null : UUID.fromString(dto.getOrderId()))
+                .estimatedDeliveryDate(isBlank(dto.getEstDeliveryDate()) ? null : Timestamp.valueOf(dto.getEstDeliveryDate()))
+                .carrier(dto.getCarrier())
+                .build();
+    }
+
+    public ShipmentDto toDto() {
+        return ShipmentDto.builder()
+                .orderId(id != null ? id.toString() : null)
+                .estDeliveryDate(estimatedDeliveryDate != null ? estimatedDeliveryDate.toString() : null)
+                .carrier(carrier)
+                .build();
+    }
 }
