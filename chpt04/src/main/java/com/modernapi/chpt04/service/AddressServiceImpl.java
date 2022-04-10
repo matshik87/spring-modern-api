@@ -23,10 +23,9 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public Optional<AddressEntity> createAddress(AddressDto addAddressDto) {
         log.info("New Address: {}", addAddressDto);
-        Optional<AddressEntity> addressOptional = AddressEntity.dtoToEntity(addAddressDto);
+        AddressEntity addressEntity = AddressEntity.dtoToEntity(addAddressDto);
         log.debug("Saving new address.");
-        return Optional.of(repository.save(addressOptional
-                .orElseThrow(() -> new IllegalArgumentException("Address was not specified."))));
+        return Optional.of(repository.save(addressEntity));
     }
 
     @Override

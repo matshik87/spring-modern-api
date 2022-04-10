@@ -52,27 +52,6 @@ class AddressServiceImplTest {
     }
 
     @Test
-    void createAddress_nullReferencePassed_IllegalArgumentExceptionIsThrown() {
-        //given
-        AddressDto dummyAddress = null;
-
-        //when
-        //then
-        assertThatThrownBy(() -> addressService.createAddress(dummyAddress)).hasMessage("Address was not specified.")
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void createAddress_invalidAddressIdIsPassed_IllegalArgumentExceptionIsThrown() {
-        //given
-        AddressDto dummyAddress = null;
-
-        //when
-        //then
-        assertThatThrownBy(() -> addressService.createAddress(dummyAddress)).isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
     void deleteAddressById_invalidAddressIdIsPassed_IllegalArgumentExceptionIsThrown() {
         //given
         String addressId = "im-am-so-wrong";

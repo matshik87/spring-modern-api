@@ -75,11 +75,8 @@ public class AddressEntity implements Serializable {
                 .build();
     }
 
-    public static Optional<AddressEntity> dtoToEntity(AddressDto addressDto) {
-        if (isNull(addressDto)) {
-            return Optional.empty();
-        }
-        return Optional.of(AddressEntity.builder()
+    public static AddressEntity dtoToEntity(AddressDto addressDto) {
+        return AddressEntity.builder()
                 .id(isNull(addressDto.getId()) ? null : UUID.fromString(addressDto.getId()))
                 .country(addressDto.getCountry())
                 .city(addressDto.getCity())
@@ -88,6 +85,6 @@ public class AddressEntity implements Serializable {
                 .residency(addressDto.getResidency())
                 .state(addressDto.getState())
                 .street(addressDto.getStreet())
-                .build());
+                .build();
     }
 }

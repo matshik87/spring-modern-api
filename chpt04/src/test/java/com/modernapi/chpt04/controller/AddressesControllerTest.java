@@ -87,7 +87,7 @@ class AddressesControllerTest {
         when(service.createAddress(eq((addressDto)))).thenAnswer(answer -> {
             AddressDto argument = answer.getArgument(0, AddressDto.class);
             argument.setId(id);
-            return AddressEntity.dtoToEntity(argument);
+            return Optional.of(AddressEntity.dtoToEntity(argument));
         });
 
         //when
@@ -131,7 +131,7 @@ class AddressesControllerTest {
         when(service.createAddress(eq((addressDto)))).thenAnswer(answer -> {
             AddressDto argument = answer.getArgument(0, AddressDto.class);
             argument.setId(id);
-            return AddressEntity.dtoToEntity(argument);
+            return Optional.of(AddressEntity.dtoToEntity(argument));
         });
 
         //when
