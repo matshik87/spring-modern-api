@@ -166,7 +166,7 @@ class AddressesControllerIT extends AbstractDBConfig {
     }
 
     UUID obtainDummyAddressId() {
-        return repository.save(AddressObjects.addressDto()).getId();
+        return repository.save(AddressObjects.addressEntity()).getId();
     }
 
     Iterable<AddressEntity> createDummyAddresses(int size) {

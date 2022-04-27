@@ -148,9 +148,9 @@ class AddressesControllerTest {
     @Test
     void getAddressById_addressExists_instanceIsReturned() throws Exception {
         //given
-        AddressEntity addressEntity = addressDto();
+        AddressEntity addressEntity = addressEntity();
         String id = addressEntity.getId().toString();
-        when(service.getAddressesById(eq(id))).thenReturn(Optional.of(addressEntity));
+        when(service.getById(eq(id))).thenReturn(Optional.of(addressEntity));
 
         //when
         ResultActions result = mockMvc.perform(get(BY_ID_URL, id)
@@ -166,7 +166,7 @@ class AddressesControllerTest {
     @Test
     void getAddressById_addressDoesNotExist_404IsReturned() throws Exception {
         //given
-        when(service.getAddressesById(anyString())).thenReturn(Optional.empty());
+        when(service.getById(anyString())).thenReturn(Optional.empty());
 
         //when
         ResultActions result = mockMvc.perform(get(BY_ID_URL, UUID.randomUUID().toString())

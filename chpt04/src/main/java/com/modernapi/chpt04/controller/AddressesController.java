@@ -58,7 +58,7 @@ public class AddressesController {
     @GetMapping("{id}")
     ResponseEntity<AddressDto> getAddressById(@PathVariable @ValidUUID("Address") String id) {
         log.info("Retrieving address by id: {}", id);
-        return addressService.getAddressesById(id).map(address -> ok(address.toDto()))
+        return addressService.getById(id).map(address -> ok(address.toDto()))
                 .orElseThrow(() -> new ResourceNotFoundException(ResourceType.ADDRESS, id));
     }
 
