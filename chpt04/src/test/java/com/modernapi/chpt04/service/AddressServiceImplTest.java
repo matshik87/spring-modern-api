@@ -93,7 +93,7 @@ class AddressServiceImplTest {
         UUID addressId = UUID.randomUUID();
         when(addressRepository.findById(eq(addressId))).thenReturn(Optional.of(AddressEntity.builder().id(addressId).build()));
         //when
-        Optional<AddressEntity> result = addressService.getAddressesById(addressId.toString());
+        Optional<AddressEntity> result = addressService.getById(addressId.toString());
 
         //then
         assertThat(result).isNotEmpty()
@@ -110,7 +110,7 @@ class AddressServiceImplTest {
         when(addressRepository.findById(eq(addressId))).thenReturn(Optional.empty());
 
         //when
-        Optional<AddressEntity> result = addressService.getAddressesById(addressId.toString());
+        Optional<AddressEntity> result = addressService.getById(addressId.toString());
 
         //then
         assertThat(result).isEmpty();

@@ -10,7 +10,7 @@ public interface AddressService extends BaseService {
 
     void deleteAddressById(String id);
 
-    Optional<AddressEntity> getAddressesById(String id);
+    Optional<AddressEntity> getById(String id);
 
     Iterable<AddressEntity> getAllAddresses();
 }

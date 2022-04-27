@@ -80,7 +80,7 @@ class AddressServiceImplIT extends AbstractDBConfig {
         UUID addressId = createAddressId();
 
         //when
-        Optional<AddressEntity> result = service.getAddressesById(addressId.toString());
+        Optional<AddressEntity> result = service.getById(addressId.toString());
 
         //then
         assertThat(result).isNotEmpty()
@@ -95,7 +95,7 @@ class AddressServiceImplIT extends AbstractDBConfig {
         UUID addressId = UUID.randomUUID();
 
         //when
-        Optional<AddressEntity> result = service.getAddressesById(addressId.toString());
+        Optional<AddressEntity> result = service.getById(addressId.toString());
 
         //then
         assertThat(result).isEmpty();

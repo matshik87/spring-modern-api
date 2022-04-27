@@ -40,9 +40,9 @@ public class AddressServiceImpl implements AddressService {
     }
 
     @Override
-    public Optional<AddressEntity> getAddressesById(String id) {
+    public Optional<AddressEntity> getById(String id) {
         log.info("Retrieving address by id: {}", id);
-        return repository.findById(UUID.fromString(id));
+        return repository.findById(convertToUUID(id));
     }
 
     @Override

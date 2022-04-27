@@ -35,9 +35,35 @@ public final class AddressObjects {
                 .build();
     }
 
-    public static AddressEntity addressDto() {
+    public static AddressDto addressDto() {
+        return AddressDto.builder()
+                .id(UUID.randomUUID().toString())
+                .country(COUNTRY_VALUE)
+                .state(STATE_VALUE)
+                .street(STREET_VALUE)
+                .residency(RESIDENCY_VALUE)
+                .city(CITY_VALUE)
+                .number(NUMBER_VALUE)
+                .pinCode(PINCODE_VALUE)
+                .build();
+    }
+
+    public static AddressEntity addressEntity() {
         return AddressEntity.builder()
                 .id(UUID.randomUUID())
+                .city(CITY_VALUE)
+                .state(STATE_VALUE)
+                .street(STREET_VALUE)
+                .country(COUNTRY_VALUE)
+                .number(NUMBER_VALUE)
+                .pinCode(PINCODE_VALUE)
+                .residency(RESIDENCY_VALUE)
+                .build();
+    }
+
+    public static AddressEntity addressEntity(String addressId) {
+        return AddressEntity.builder()
+                .id(UUID.fromString(addressId))
                 .city(CITY_VALUE)
                 .state(STATE_VALUE)
                 .street(STREET_VALUE)
