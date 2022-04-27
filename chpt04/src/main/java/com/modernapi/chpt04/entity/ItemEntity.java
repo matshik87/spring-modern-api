@@ -1,20 +1,15 @@
 package com.modernapi.chpt04.entity;
 
+import com.modernapi.model.dto.ItemDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Type;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToMany;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,4 +42,18 @@ public class ItemEntity {
     @Builder.Default
     private List<OrderEntity> orders = new ArrayList<>();
 
+    public static ItemEntity toEntity(ItemDto itemDto) {
+        return ItemEntity.builder().id(StringUtils.isBlank(itemDto.getId()) ? null : UUID.fromString(itemDto.getId()))
+                .quantity(itemDto.getQuantity())
+                .unitPrice(BigDecimal.valueOf(itemDto.getUnitPrice()))
+                .build();
+    }
+
+    public ItemDto toDto() {
+        return ItemDto.builder()
+                .id(id != null ? id.toString() : null)
+                .quantity(quantity)
+                .unitPrice(unitPrice.doubleValue())
+                .build();
+    }
 }

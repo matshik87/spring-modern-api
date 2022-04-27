@@ -26,4 +26,8 @@ public class ItemDto {
     @Positive
     @Min(value = 0L)
     private Double unitPrice;
+
+    public Double getTotal() {
+        return quantity * unitPrice;
+    }
 }

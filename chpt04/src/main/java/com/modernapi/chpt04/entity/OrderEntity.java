@@ -1,10 +1,12 @@
 package com.modernapi.chpt04.entity;
 
+import com.modernapi.model.dto.OrderDto;
 import com.modernapi.model.dto.OrderStatusEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Type;
 
@@ -28,6 +30,7 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Data
 @NoArgsConstructor
@@ -70,4 +73,22 @@ public class OrderEntity implements Serializable {
     private List<ItemEntity> items = new ArrayList<>();
     @OneToOne(mappedBy = "order")
     private AuthorizationEntity authorization;
+
+    public static OrderEntity toEntity(OrderDto orderDto, UserDetailsEntity userEntity) {
+        return OrderEntity.builder()
+                .id(StringUtils.isBlank(orderDto.getId()) ? null : UUID.fromString(orderDto.getId()))
+                .address(AddressEntity.dtoToEntity(orderDto.getAddress()))
+                .card(CardEntity.toEntity(orderDto.getCard(), userEntity))
+                .items(orderDto.getItems().stream().map(ItemEntity::toEntity).collect(Collectors.toList()))
+                .build();
+    }
+
+    public OrderDto toDto() {
+        return OrderDto.builder()
+                .id(id != null ? id.toString(): null)
+                .address(address.toDto())
+                .card(card.toDto())
+                .items(items.stream().map(ItemEntity::toDto).collect(Collectors.toList()))
+                .build();
+    }
 }

@@ -5,7 +5,8 @@ public enum ResourceType {
     USER("user"),
     ADDRESS("address"),
     CARD("card"),
-    SHIPMENT("shipment");
+    SHIPMENT("shipment"),
+    ORDER("order");
 
     private final String resourceName;
 

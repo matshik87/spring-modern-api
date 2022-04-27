@@ -8,17 +8,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Type;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
-import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import java.io.Serializable;
@@ -91,6 +81,7 @@ public class UserDetailsEntity implements Serializable {
                 .id(isNull(userDto.getId()) ? null : UUID.fromString(userDto.getId()))
                 .username(userDto.getUsername())
                 .firstName(userDto.getFirstName())
+                .password(userDto.getPassword())
                 .lastName(userDto.getLastName())
                 .email(userDto.getEmail())
                 .phone(userDto.getPhone())
