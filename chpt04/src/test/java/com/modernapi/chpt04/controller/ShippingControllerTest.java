@@ -18,7 +18,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import java.util.Optional;
 import java.util.UUID;
 
-import static com.modernapi.chpt04.utils.TestConstants.*;
+import static com.modernapi.chpt04.utils.TestResources.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;

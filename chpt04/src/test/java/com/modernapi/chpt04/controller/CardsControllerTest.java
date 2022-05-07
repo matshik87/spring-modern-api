@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 
 import static com.modernapi.chpt04.controller.handler.ErrorCodes.BAD_REQUEST;
 import static com.modernapi.chpt04.controller.handler.ErrorCodes.RESOURCE_NOT_CREATED;
-import static com.modernapi.chpt04.utils.TestConstants.*;
+import static com.modernapi.chpt04.utils.TestResources.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;

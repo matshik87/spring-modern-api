@@ -70,4 +70,14 @@ public class CardObjects {
     public static CardEntity getCardEntity(String userId) {
         return CardEntity.toEntity(getCardDtoWithoutId(), UserDetailsObjects.getJoeDoeEntity(userId));
     }
+
+    public static CardDto getCardDtoWithCustomerId(String customerId) {
+        return CardDto.builder()
+                .id(UUID.randomUUID().toString())
+                .ccv(CVV_VALUE)
+                .expires(EXPIRES_VALUE)
+                .cardNumber(CARD_NUMBER_VALUE)
+                .userId(customerId)
+                .build();
+    }
 }

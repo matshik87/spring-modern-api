@@ -1,5 +1,1 @@
 group = "com.modernapi.model"
-
-dependencies {
-    implementation group: 'org.hibernate.validator', name: 'hibernate-validator'
-}

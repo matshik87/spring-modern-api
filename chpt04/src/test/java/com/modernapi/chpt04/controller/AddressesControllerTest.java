@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 import static com.modernapi.chpt04.utils.AddressObjects.*;
-import static com.modernapi.chpt04.utils.TestConstants.*;
+import static com.modernapi.chpt04.utils.TestResources.*;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;

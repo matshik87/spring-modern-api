@@ -7,6 +7,8 @@ buildscript {
 
     ext {
         dependencyManagementPlugin = '1.0.10.RELEASE'
+        hibernateValidationVersion = '6.1.6.Final'
+        assertJVersion = '3.16.1'
         springBootVersion = '2.3.5.RELEASE'
         testContainersVersion = '1.16.3'
         mySQLVersion = '8.0.28'
@@ -73,11 +75,19 @@ project(':chpt03') {
 project(':chpt04') {
     apply plugin: 'java-library'
     dependencies {
-        api project(':modernapi-model')
+        implementation project(':modernapi-model')
         implementation group: "mysql", name: "mysql-connector-java", version: mySQLVersion
         testImplementation group: "org.testcontainers", name: "testcontainers", version: testContainersVersion
         testImplementation group: "org.testcontainers", name: "junit-jupiter", version: testContainersVersion
         testImplementation group: "org.testcontainers", name: "mysql", version: testContainersVersion
+    }
+}
+
+project(':modernapi-model') {
+    dependencies {
+        implementation group: 'org.hibernate.validator', name: 'hibernate-validator', version: hibernateValidationVersion
+        implementation group: 'org.glassfish', name: 'jakarta.el', version: '3.0.3'
+        testImplementation group: 'org.assertj', name: 'assertj-core', version: assertJVersion
     }
 }
 

@@ -9,6 +9,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
@@ -26,10 +27,13 @@ public class OrderDto implements Serializable {
     @NotBlank(message = "{order.customer.blank.id}")
     @ValidUUID(groups = {DependencyCheck.class}, value = "user")
     private String customerId;
+    @Valid
     @NotNull(message = "{order.address.missing}")
     private AddressDto address;
+    @Valid
     @NotNull(message = "{order.card.missing}")
     private CardDto card;
+    @Valid
     @NotEmpty(message = "{order.items.empty}")
     private List<ItemDto> items;
 }

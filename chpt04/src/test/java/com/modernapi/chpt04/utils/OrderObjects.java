@@ -18,8 +18,8 @@ public class OrderObjects {
         return OrderDto.builder()
                 .id(orderId)
                 .customerId(customerId)
-                .card(CardObjects.getCardDto())
-                .address(AddressObjects.addressDto())
+                .card(CardObjects.getCardDtoWithCustomerId(customerId))
+                .address(AddressObjects.addressDto(customerId))
                 .items(ItemObjects.getItemDtoList(itemsAmount))
                 .build();
     }

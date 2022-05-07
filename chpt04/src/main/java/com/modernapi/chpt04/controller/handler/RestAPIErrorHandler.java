@@ -56,6 +56,7 @@ public class RestAPIErrorHandler extends ResponseEntityExceptionHandler {
         HttpStatus responseStatus = HttpStatus.BAD_REQUEST;
         logErrorMessage("Constraint violation", request, exception, locale);
         String violationMessage = exception.getConstraintViolations().stream().map(ConstraintViolation::getMessage)
+                .distinct()
                 .collect(Collectors.joining(", ", "[", "]"));
         AppError error = new AppError(ErrorCodes.BAD_REQUEST, responseStatus, request, violationMessage);
         return ResponseEntity.status(responseStatus).body(error);
@@ -136,6 +137,7 @@ public class RestAPIErrorHandler extends ResponseEntityExceptionHandler {
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
         logErrorMessage("Method Argument not valid", httpServletRequest, ex, request.getLocale());
         String violationMessages = ex.getBindingResult().getFieldErrors().stream().map(FieldError::getDefaultMessage)
+                .distinct()
                 .collect(Collectors.joining(", ", "[", "]"));
         AppError error = new AppError(ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST, httpServletRequest, violationMessages);
         log.info("handleMethodArgumentNotValid :: request.getMethod(): " + httpServletRequest.getMethod());

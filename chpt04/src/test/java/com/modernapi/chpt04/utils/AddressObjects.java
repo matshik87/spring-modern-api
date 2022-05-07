@@ -48,6 +48,20 @@ public final class AddressObjects {
                 .build();
     }
 
+    public static AddressDto addressDto(String userId) {
+        return AddressDto.builder()
+                .id(UUID.randomUUID().toString())
+                .country(COUNTRY_VALUE)
+                .state(STATE_VALUE)
+                .street(STREET_VALUE)
+                .residency(RESIDENCY_VALUE)
+                .city(CITY_VALUE)
+                .number(NUMBER_VALUE)
+                .pinCode(PINCODE_VALUE)
+                .userId(userId)
+                .build();
+    }
+
     public static AddressEntity addressEntity() {
         return AddressEntity.builder()
                 .id(UUID.randomUUID())

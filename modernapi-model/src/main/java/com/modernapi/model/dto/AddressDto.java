@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.modernapi.model.dto.groups.CreationCheck;
+import com.modernapi.model.dto.groups.DependencyCheck;
 import com.modernapi.model.dto.validation.ValidUUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -19,6 +20,7 @@ import java.io.Serializable;
 @JsonIgnoreProperties
 @Builder
 public class AddressDto implements Serializable {
+    @ValidUUID(groups = {DependencyCheck.class}, value = "address")
     private String id;
     private String number;
     private String residency;
