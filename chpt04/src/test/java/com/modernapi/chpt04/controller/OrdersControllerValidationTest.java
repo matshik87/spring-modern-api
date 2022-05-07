@@ -170,4 +170,19 @@ class OrdersControllerValidationTest {
         validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL, "GET");
     }
+
+    @Test
+    void getOrderById_orderIdIsInvalid_400IsReturned() throws Exception {
+        //given
+        String invalidCustomerId = "invalid-id";
+        Matcher<String> expectedMessage = stringContainsMatcher("Identifier is not valid UUID resource for 'Order Id");
+
+        //when
+        ResultActions response = mockMvc.perform(get(ORDERS_WITH_ID_ROOT_URL, invalidCustomerId))
+                .andDo(print());
+
+        //then
+        validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+                expectedMessage, ORDERS_ROOT_URL + "/" + invalidCustomerId, "GET");
+    }
 }

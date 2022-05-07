@@ -47,7 +47,7 @@ public class OrdersController {
     }
 
     @GetMapping("{id}")
-    ResponseEntity<OrderDto> getOrderById(@PathVariable("id") @ValidUUID("Order id") String orderId) {
+    ResponseEntity<OrderDto> getOrderById(@PathVariable("id") @ValidUUID("Order Id") String orderId) {
         log.info("Obtaining order by id: {}", orderId);
         OrderEntity orderEntity = orderService.getByOrderId(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException(ResourceType.ORDER, orderId));
