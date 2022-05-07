@@ -14,6 +14,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
@@ -131,6 +132,15 @@ public class RestAPIErrorHandler extends ResponseEntityExceptionHandler {
     private void logErrorMessage(String logLabel, HttpServletRequest request, Exception ex, Locale locale) {
         log.error("{}: - locale: {}, message: {}, stacktrace: {}", logLabel, locale, ex.getMessage(), getStackTrace(ex));
         log.info("{}: request method: {}, path: {}", ex.getClass().getSimpleName(), request.getMethod(), request.getRequestURI());
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMissingServletRequestParameter(MissingServletRequestParameterException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+        logErrorMessage("Missing request parameter", httpServletRequest, ex, request.getLocale());
+        HttpStatus badRequest = HttpStatus.BAD_REQUEST;
+        AppError error = new AppError(ErrorCodes.BAD_REQUEST, badRequest, httpServletRequest, ex.getMessage());
+        log.info("handleMissingServletRequestParameter :: request.getMethod(): " + httpServletRequest.getMethod());
+        return new ResponseEntity<>(error, badRequest);
     }
 
     @Override
