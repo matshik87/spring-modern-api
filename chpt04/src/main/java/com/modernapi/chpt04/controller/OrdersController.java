@@ -40,14 +40,14 @@ public class OrdersController {
     }
 
     @GetMapping
-    ResponseEntity<List<OrderDto>> getOrdersByCustomerId(@RequestParam("customerId") @ValidUUID("Order") String customerId) {
+    ResponseEntity<List<OrderDto>> getOrdersByCustomerId(@RequestParam("customerId") @ValidUUID("Customer Id") String customerId) {
         log.info("Obtaining orders by customer id: {}", customerId);
         return ResponseEntity.ok(StreamSupport.stream(orderService.getOrdersByCustomerId(customerId).spliterator(), false)
                 .map(OrderEntity::toDto).collect(Collectors.toList()));
     }
 
     @GetMapping("{id}")
-    ResponseEntity<OrderDto> getOrderById(@PathVariable("id") @ValidUUID("Order") String orderId) {
+    ResponseEntity<OrderDto> getOrderById(@PathVariable("id") @ValidUUID("Order id") String orderId) {
         log.info("Obtaining order by id: {}", orderId);
         OrderEntity orderEntity = orderService.getByOrderId(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException(ResourceType.ORDER, orderId));
