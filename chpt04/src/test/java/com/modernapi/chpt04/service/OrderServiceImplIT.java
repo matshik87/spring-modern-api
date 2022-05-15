@@ -56,11 +56,11 @@ class OrderServiceImplIT extends AbstractDBConfig {
 
     @AfterEach
     void tearDown() {
+        orderRepository.deleteAll();
         addressRepository.deleteAll();
         itemRepository.deleteAll();
         cardRepository.deleteAll();
         userService.deleteById(customerId);
-        orderRepository.deleteAll();
     }
 
     @Test
