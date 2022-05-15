@@ -10,6 +10,7 @@ import com.modernapi.chpt04.utils.CardObjects;
 import com.modernapi.chpt04.utils.UserDetailsObjects;
 import com.modernapi.model.dto.CardDto;
 import org.assertj.core.api.Condition;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -39,8 +40,15 @@ class CardServiceIT extends AbstractDBConfig {
     private UserService userService;
     @Autowired
     private CardService service;
+    private String customerId;
 
     @BeforeEach
+    void setup() {
+        Optional<UserDetailsEntity> user = userService.createUser(UserDetailsObjects.getAddJoeDoeDto());
+        user.ifPresent(entity -> customerId = entity.getId().toString());
+    }
+
+    @AfterEach
     void clean() {
         repository.deleteAll();
         userRepository.deleteAll();
@@ -55,7 +63,6 @@ class CardServiceIT extends AbstractDBConfig {
         //then
         assertThat(result).isEmpty();
     }
-
 
     @ParameterizedTest
     @ValueSource(ints = {5, 10, 15})
@@ -103,7 +110,7 @@ class CardServiceIT extends AbstractDBConfig {
     @Test
     void retrieveById_whenCardIdExists_thenCardIsReturned() {
         //given
-        UUID cardId = repository.save(CardObjects.getCardEntity(null, UUID.randomUUID().toString())).getId();
+        UUID cardId = persistCard(CardObjects.getCardEntity(null, customerId)).getId();
 
         //when
         Optional<CardEntity> result = service.retrieveById(cardId.toString());

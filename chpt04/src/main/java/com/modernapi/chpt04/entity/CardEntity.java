@@ -9,15 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Type;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
-import javax.persistence.Table;
-import javax.persistence.UniqueConstraint;
+import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -72,12 +64,14 @@ public class CardEntity implements Serializable {
     }
 
     public CardDto toDto() {
-        return CardDto.builder()
+        CardDto.CardDtoBuilder builder = CardDto.builder()
                 .id(id.toString())
-                .userId(id.toString())
                 .cardNumber(number)
                 .ccv(cvv)
-                .expires(expires)
-                .build();
+                .expires(expires);
+        if (user != null && user.getId() != null) {
+            builder.userId(user.getId().toString());
+        }
+        return builder.build();
     }
 }
