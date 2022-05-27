@@ -67,6 +67,7 @@ public class OrderEntity implements Serializable {
                 .address(AddressEntity.dtoToEntity(orderDto.getAddress()))
                 .card(CardEntity.toEntity(orderDto.getCard(), userEntity))
                 .items(orderDto.getItems().stream().map(ItemEntity::toEntity).collect(Collectors.toList()))
+                .customer(userEntity)
                 .build();
     }
 

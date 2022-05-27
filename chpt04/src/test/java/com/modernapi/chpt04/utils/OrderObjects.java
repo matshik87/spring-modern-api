@@ -32,4 +32,13 @@ public class OrderObjects {
                 .address(AddressObjects.addressEntity())
                 .build();
     }
+
+    public static OrderEntity getOrderEntity(String cardId, String customerId) {
+        return OrderEntity.builder()
+                .id(UUID.randomUUID())
+                .customer(UserDetailsObjects.getJoeDoeEntity(customerId))
+                .card(CardObjects.getCardEntity(cardId, customerId))
+                .address(AddressObjects.addressEntity())
+                .build();
+    }
 }

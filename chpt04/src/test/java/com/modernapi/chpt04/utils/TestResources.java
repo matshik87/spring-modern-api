@@ -8,7 +8,7 @@ import org.hamcrest.Matchers;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.web.servlet.ResultActions;
-import org.springframework.test.web.servlet.ResultMatcher;
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
 import java.util.Arrays;
 import java.util.Iterator;
@@ -19,8 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 public class TestResources {
     public static final String ID_PATH = "$.id";
@@ -49,10 +48,10 @@ public class TestResources {
                 resp.getStatusCode() == statusCode, errorMessage, statusCode));
     }
 
-    public static void validateValidationErrorMessages(ResultActions response, ResultMatcher responseCode, ErrorCodes expectedError,
+    public static void validateValidationErrorMessages(ResultActions response, ErrorCodes expectedError,
                                                        HttpStatus expectedStatus, Supplier<String> exactErrorMessage,
                                                        String path, String method) throws Exception {
-        response.andExpect(responseCode)
+        response.andExpect(MockMvcResultMatchers.status().is(expectedStatus.value()))
                 .andExpect(content().contentType(APPLICATION_JSON))
                 .andExpect(jsonPath(ERROR_CODE_PATH).value(expectedError.getErrorCode()))
                 .andExpect(jsonPath(ERROR_STATUS_PATH).value(expectedStatus.value()))
@@ -61,12 +60,12 @@ public class TestResources {
                 .andExpect(jsonPath(ERROR_REQUEST_METHOD_PATH).value(method));
     }
 
-    public static void validateValidationErrorMessages(ResultActions response, ResultMatcher responseCode, ErrorCodes expectedError,
+    public static void validateValidationErrorMessages(ResultActions response, ErrorCodes expectedError,
                                                        HttpStatus expectedStatus, Matcher<String> messageMatchers,
                                                        String path, String method) throws Exception {
         Matcher<String> expectedMessage = Matchers.allOf(startsWith("Make sure request payload is correct. Details:"),
                 messageMatchers);
-        response.andExpect(responseCode)
+        response.andExpect(status().is(expectedStatus.value()))
                 .andExpect(content().contentType(APPLICATION_JSON))
                 .andExpect(jsonPath(ERROR_CODE_PATH).value(expectedError.getErrorCode()))
                 .andExpect(jsonPath(ERROR_STATUS_PATH).value(expectedStatus.value()))

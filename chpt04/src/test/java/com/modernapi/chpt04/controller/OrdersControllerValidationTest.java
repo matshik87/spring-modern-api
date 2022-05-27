@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.modernapi.chpt04.controller.handler.ErrorCodes;
 import com.modernapi.chpt04.service.OrderService;
 import com.modernapi.chpt04.utils.OrderObjects;
-import com.modernapi.chpt04.utils.TestResources;
 import com.modernapi.model.dto.OrderDto;
 import org.hamcrest.Matcher;
 import org.junit.jupiter.api.Test;
@@ -22,7 +21,6 @@ import static com.modernapi.chpt04.utils.TestResources.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(controllers = {OrdersController.class})
 class OrdersControllerValidationTest {
@@ -52,7 +50,7 @@ class OrdersControllerValidationTest {
                 .andDo(print());
 
         //then
-        validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+        validateValidationErrorMessages(response, ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL, "POST");
     }
 
@@ -69,7 +67,7 @@ class OrdersControllerValidationTest {
                 .andDo(print());
 
         //then
-        validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+        validateValidationErrorMessages(response, ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL, "POST");
     }
 
@@ -86,7 +84,7 @@ class OrdersControllerValidationTest {
                 .andDo(print());
 
         //then
-        validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+        validateValidationErrorMessages(response, ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL, "POST");
     }
 
@@ -103,7 +101,7 @@ class OrdersControllerValidationTest {
                 .andDo(print());
 
         //then
-        validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+        validateValidationErrorMessages(response, ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL, "POST");
     }
 
@@ -120,7 +118,7 @@ class OrdersControllerValidationTest {
                 .andDo(print());
 
         //then
-        TestResources.validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+        validateValidationErrorMessages(response, ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL, "POST");
     }
 
@@ -137,7 +135,7 @@ class OrdersControllerValidationTest {
                 .andDo(print());
 
         //then
-        TestResources.validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+        validateValidationErrorMessages(response, ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL, "POST");
     }
 
@@ -151,7 +149,7 @@ class OrdersControllerValidationTest {
                 .andDo(print());
 
         //then
-        validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+        validateValidationErrorMessages(response, ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL, "GET");
     }
 
@@ -167,7 +165,7 @@ class OrdersControllerValidationTest {
                 .andDo(print());
 
         //then
-        validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+        validateValidationErrorMessages(response, ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL, "GET");
     }
 
@@ -182,7 +180,7 @@ class OrdersControllerValidationTest {
                 .andDo(print());
 
         //then
-        validateValidationErrorMessages(response, status().isBadRequest(), ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
+        validateValidationErrorMessages(response, ErrorCodes.BAD_REQUEST, HttpStatus.BAD_REQUEST,
                 expectedMessage, ORDERS_ROOT_URL + "/" + invalidCustomerId, "GET");
     }
 }

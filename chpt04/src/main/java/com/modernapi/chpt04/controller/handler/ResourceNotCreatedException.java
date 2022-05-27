@@ -20,12 +20,12 @@ public class ResourceNotCreatedException extends RuntimeException {
         super(createErrorMessage("Shipment", shipmentDto));
     }
 
+    public ResourceNotCreatedException(OrderDto orderDto) {
+        super(createErrorMessage("Order", orderDto));
+    }
+
 
     static String createErrorMessage(String resourceType, Object entity) {
         return String.format("'%s' was not created for entity: %s", resourceType, entity);
-    }
-
-    public ResourceNotCreatedException(OrderDto orderDto) {
-        super(createErrorMessage("Order", orderDto));
     }
 }
