@@ -1,5 +1,6 @@
 package com.modernapi.chpt04.entity;
 
+import com.modernapi.model.dto.AuthorizationDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -44,4 +45,24 @@ public class AuthorizationEntity implements Serializable {
     private String message;
     @Column(name = "error")
     private String error;
+
+    public static AuthorizationEntity toEntity(AuthorizationDto authorizationDto, OrderEntity orderEntity) {
+        return AuthorizationEntity.builder()
+                .order(orderEntity)
+                .authorized(authorizationDto.getAuthorized())
+                .time(Timestamp.valueOf(authorizationDto.getTime()))
+                .message(authorizationDto.getMessage())
+                .error(authorizationDto.getError())
+                .build();
+    }
+
+    public static AuthorizationDto toDto(AuthorizationEntity authorization) {
+        return AuthorizationDto.builder()
+                .orderId(authorization.getOrder().getId().toString())
+                .authorized(authorization.isAuthorized())
+                .time(authorization.getTime().toString())
+                .message(authorization.getMessage())
+                .error(authorization.getError())
+                .build();
+    }
 }

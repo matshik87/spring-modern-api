@@ -17,4 +17,8 @@ public enum ResourceType {
     public String getMissingResourceMessage(String uuid) {
         return String.format("Error: '%s' identified by %s could not be found.", resourceName, uuid);
     }
+
+    public String getResourceName() {
+        return resourceName;
+    }
 }

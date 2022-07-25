@@ -1,5 +1,6 @@
 package com.modernapi.chpt04.entity;
 
+import com.modernapi.model.dto.CustomerInfoDto;
 import com.modernapi.model.dto.UserDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,7 +9,17 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Type;
 
-import javax.persistence.*;
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.JoinTable;
+import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
+import javax.persistence.Table;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import java.io.Serializable;
@@ -86,6 +97,13 @@ public class UserDetailsEntity implements Serializable {
                 .email(userDto.getEmail())
                 .phone(userDto.getPhone())
                 .status(userDto.getUserStatus())
+                .build();
+    }
+
+    public CustomerInfoDto toCustomerInfo() {
+        return CustomerInfoDto.builder()
+                .firstName(firstName)
+                .lastName(lastName)
                 .build();
     }
 }

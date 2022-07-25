@@ -1,5 +1,6 @@
 package com.modernapi.chpt04.entity;
 
+import com.modernapi.model.dto.PaymentDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -35,4 +36,22 @@ public class PaymentEntity implements Serializable {
     private String message;
     @OneToOne(mappedBy = "payment")
     private OrderEntity order;
+
+    public static PaymentEntity toEntity(AuthorizationEntity authorizationEntity, OrderEntity orderEntity) {
+        return PaymentEntity.builder()
+                .authorized(authorizationEntity.isAuthorized())
+                .message(authorizationEntity.getMessage())
+                .order(orderEntity)
+                .build();
+    }
+
+    public PaymentDto toDto() {
+        return PaymentDto.builder()
+                .orderId(order.getId().toString())
+                .address(order.getAddress().toDto())
+                .amount(order.getTotal())
+                .card(order.getCard().toDto())
+                .customer(order.getCustomer().toCustomerInfo())
+                .build();
+    }
 }
