@@ -21,7 +21,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.ContextConfiguration;
 
 import java.util.List;
 import java.util.UUID;
@@ -34,7 +33,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest(classes = {Application.class, AddressesController.class},
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ContextConfiguration(initializers = {AbstractDBConfig.DBInitialization.class})
 class AddressesControllerIT extends AbstractDBConfig {
     private final static String ROOT_URL = "/addresses";
     private final static String BY_ID_URL = ROOT_URL + "/{id}";

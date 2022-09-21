@@ -6,7 +6,7 @@ logging:
   level:
     com:
       modern:
-        chpt03: DEBUG
+        chpt04: DEBUG
 spring:
   application:
     name: test-app

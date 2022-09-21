@@ -1,6 +1,5 @@
 package com.modernapi.chpt04.service;
 
-import com.modernapi.chpt04.config.AbstractDBConfig;
 import com.modernapi.chpt04.controller.handler.ResourceNotFoundException;
 import com.modernapi.chpt04.controller.handler.ResourceType;
 import com.modernapi.chpt04.entity.AddressEntity;
@@ -17,7 +16,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ContextConfiguration;
 
 import javax.transaction.Transactional;
 import java.util.ArrayList;
@@ -30,7 +28,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ContextConfiguration(initializers = {AbstractDBConfig.DBInitialization.class})
 @Transactional
 class UserServiceIT {
     @Autowired

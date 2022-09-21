@@ -23,7 +23,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -33,14 +32,23 @@ import org.springframework.web.context.WebApplicationContext;
 import java.util.Optional;
 import java.util.UUID;
 
-import static com.modernapi.chpt04.utils.TestResources.*;
+import static com.modernapi.chpt04.utils.TestResources.APP_ROOT_PATH_PATTERN;
+import static com.modernapi.chpt04.utils.TestResources.ERROR_CODE_PATH;
+import static com.modernapi.chpt04.utils.TestResources.ERROR_MESSAGE_PATH;
+import static com.modernapi.chpt04.utils.TestResources.ERROR_REQUEST_METHOD_PATH;
+import static com.modernapi.chpt04.utils.TestResources.ERROR_STATUS_PATH;
+import static com.modernapi.chpt04.utils.TestResources.ERROR_URL_PATH;
+import static com.modernapi.chpt04.utils.TestResources.ID_PATH;
+import static com.modernapi.chpt04.utils.TestResources.ORDERS_ROOT_URL;
+import static com.modernapi.chpt04.utils.TestResources.ORDERS_WITH_ID_ROOT_URL;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(classes = {Application.class, OrdersController.class}, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ContextConfiguration(initializers = {AbstractDBConfig.DBInitialization.class})
 class OrdersControllerIT extends AbstractDBConfig {
 
     @Autowired

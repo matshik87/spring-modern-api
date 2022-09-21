@@ -1,11 +1,8 @@
 package com.modernapi.chpt04.config;
 
-import org.springframework.boot.test.util.TestPropertyValues;
-import org.springframework.context.ApplicationContextInitializer;
-import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.MySQLContainer;
-
-import java.util.stream.Stream;
 
 public class AbstractDBConfig {
     private static final String MYSQL_IMAGE = "mysql:8.0.28";
@@ -16,23 +13,14 @@ public class AbstractDBConfig {
             .withPassword("password")
             .withReuse(true);
 
-    public static final class DBInitialization implements ApplicationContextInitializer<ConfigurableApplicationContext> {
-        static {
-            mysqlContainer.start();
-        }
+    static {
+        mysqlContainer.start();
+    }
 
-        static Stream<String> dbProperties() {
-            return Stream.of(
-                    "spring.datasource.url=" + mysqlContainer.getJdbcUrl(),
-                    "spring.datasource.username=" + mysqlContainer.getUsername(),
-                    "spring.datasource.password=" + mysqlContainer.getPassword(),
-                    "spring.datasource.name=" + mysqlContainer.getDatabaseName());
-        }
-
-        @Override
-        public void initialize(ConfigurableApplicationContext applicationContext) {
-            TestPropertyValues.of(dbProperties())
-                    .applyTo(applicationContext.getEnvironment());
-        }
+    @DynamicPropertySource
+    static void datasourceConfig(DynamicPropertyRegistry registry) {
+        registry.add("spring.datasource.url", mysqlContainer::getJdbcUrl);
+        registry.add("spring.datasource.password", mysqlContainer::getPassword);
+        registry.add("spring.datasource.username", mysqlContainer::getUsername);
     }
 }
