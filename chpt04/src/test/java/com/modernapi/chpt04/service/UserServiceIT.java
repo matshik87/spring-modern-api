@@ -1,5 +1,6 @@
 package com.modernapi.chpt04.service;
 
+import com.modernapi.chpt04.config.AbstractDBConfig;
 import com.modernapi.chpt04.controller.handler.ResourceNotFoundException;
 import com.modernapi.chpt04.controller.handler.ResourceType;
 import com.modernapi.chpt04.entity.AddressEntity;
@@ -29,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Transactional
-class UserServiceIT {
+class UserServiceIT extends AbstractDBConfig {
     @Autowired
     private UserService userService;
     @Autowired

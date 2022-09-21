@@ -14,7 +14,7 @@ spring:
     servlet:
       path: /v1
   datasource:
-    driverClass: com.mysql.cj.jdbc.Driver
+    driverClassName: com.mysql.cj.jdbc.Driver
     name: ecomm
   jpa:
     showSql: true

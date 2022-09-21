@@ -1,5 +1,6 @@
 package com.modernapi.chpt04.service;
 
+import com.modernapi.chpt04.config.AbstractDBConfig;
 import com.modernapi.chpt04.entity.ShipmentEntity;
 import com.modernapi.chpt04.repository.ShipmentRepository;
 import com.modernapi.chpt04.utils.ShipmentObjects;
@@ -19,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Transactional
-class ShipmentServiceIT {
+class ShipmentServiceIT extends AbstractDBConfig {
     @Autowired
     private ShipmentRepository repository;
     @Autowired
